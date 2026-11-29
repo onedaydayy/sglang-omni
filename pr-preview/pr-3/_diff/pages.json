@@ -5,6 +5,12 @@
       "title": "Nemotron 3.5 ASR",
       "added": 59,
       "removed": 46
+    },
+    {
+      "page": "developer_reference/ci_labels.html",
+      "title": "CI Workflows and Labels",
+      "added": 1,
+      "removed": 1
     }
   ],
   "added": [],

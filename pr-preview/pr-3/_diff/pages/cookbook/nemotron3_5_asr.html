@@ -1,268 +1,751 @@
-<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><title>Diff: cookbook/nemotron3_5_asr.html</title><style>
-body { font-family: system-ui, sans-serif; margin: 1.5rem; color: #1f2328; }
-a { color: #0969da; }
-table.diff { width: 100%; border-collapse: collapse; font-size: 0.9rem; table-layout: fixed; }
-table.diff th { background: #f6f8fa; padding: 0.4rem; text-align: left; }
-table.diff td { vertical-align: top; padding: 0.25rem 0.4rem; border-top: 1px solid #d0d7de; white-space: pre-wrap; word-break: break-word; }
-table.diff td.diff_header, table.diff td.diff_next { width: 2.5rem; color: #6e7781; background: #f6f8fa; white-space: nowrap; }
-.diff_add { background: #dafbe1; }
-.diff_chg { background: #fff8c5; }
-.diff_sub { background: #ffebe9; }
-.summary li { margin: 0.25rem 0; }
-.tag { font-size: 0.75rem; padding: 0 0.4rem; border-radius: 0.6rem; background: #ddf4ff; color: #0550ae; margin-left: 0.4rem; }
-</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#664d03;border-bottom:1px solid #ffe69c;padding:6px 12px;font:14px system-ui,sans-serif;text-align:center">Unreviewed preview of pull request #3 at commit fe72a5dc1045. Nothing here is an approval.</div><p><a href="../../index.html">All changed pages</a> &middot; <a href="../../../cookbook/nemotron3_5_asr.html">Open the rendered page</a></p><h1>cookbook/nemotron3_5_asr.html</h1><p>Visible text of the page, one line per paragraph, list item or table row. Yellow marks a changed line, green an added one and red a removed one.</p>
-    <table class="diff" id="difflib_chg_to0__top"
-           >
-        <colgroup></colgroup> <colgroup></colgroup> <colgroup></colgroup>
-        <colgroup></colgroup> <colgroup></colgroup> <colgroup></colgroup>
-        <thead><tr><th class="diff_next"><br /></th><th colspan="2" class="diff_header">Base</th><th class="diff_next"><br /></th><th colspan="2" class="diff_header">This pull request</th></tr></thead>
-        <tbody>
-            <tr><td class="diff_next" id="difflib_chg_to0__0"><a href="#difflib_chg_to0__0">f</a></td><td class="diff_header" id="from0_1">1</td><td>Nemotron&nbsp;3.5&nbsp;ASR</td><td class="diff_next"><a href="#difflib_chg_to0__0">f</a></td><td class="diff_header" id="to0_1">1</td><td>Nemotron&nbsp;3.5&nbsp;ASR</td></tr>
-            <tr><td class="diff_next"><a href="#difflib_chg_to0__1">n</a></td><td class="diff_header" id="from0_2">2</td><td><span class="diff_sub">Nemotron&nbsp;3.5&nbsp;ASR&nbsp;Streaming&nbsp;0.6B&nbsp;is&nbsp;a&nbsp;multilingual&nbsp;speech-recognition&nbsp;model&nbsp;with&nbsp;a&nbsp;FastConf</span></td><td class="diff_next"><a href="#difflib_chg_to0__1">n</a></td><td class="diff_header" id="to0_2">2</td><td><span class="diff_add">Nemotron&nbsp;3.5&nbsp;ASR&nbsp;Streaming&nbsp;0.6B&nbsp;is&nbsp;a&nbsp;multilingual&nbsp;speech-recognition&nbsp;model&nbsp;with&nbsp;a&nbsp;FastConf</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ormer&nbsp;encoder&nbsp;and&nbsp;an&nbsp;RNN-T&nbsp;decoder.&nbsp;SGLang-Omni&nbsp;supports&nbsp;complete-file&nbsp;transcription&nbsp;throu</span></td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ormer&nbsp;encoder&nbsp;and&nbsp;an&nbsp;RNN-T&nbsp;decoder.&nbsp;SGLang-Omni&nbsp;transcribes&nbsp;complete&nbsp;files&nbsp;through&nbsp;the&nbsp;Ope</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">gh&nbsp;/v1/audio/transcriptions&nbsp;and&nbsp;native&nbsp;cache-aware&nbsp;PCM&nbsp;streaming&nbsp;through&nbsp;the&nbsp;shared&nbsp;WebSoc</span></td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">nAI-compatible&nbsp;/v1/audio/transcriptions&nbsp;endpoint&nbsp;and&nbsp;transcribes&nbsp;live&nbsp;PCM&nbsp;through&nbsp;the&nbsp;nati</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ket&nbsp;session&nbsp;API.</span></td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ve,&nbsp;cache-aware&nbsp;/v1/realtime&nbsp;WebSocket&nbsp;session.&nbsp;Shared&nbsp;request&nbsp;fields,&nbsp;response&nbsp;formats,&nbsp;S</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">SE&nbsp;streaming,&nbsp;and&nbsp;the&nbsp;Python&nbsp;client&nbsp;are&nbsp;covered&nbsp;in&nbsp;ASR&nbsp;Model&nbsp;Usage.&nbsp;This&nbsp;page&nbsp;keeps&nbsp;the&nbsp;Ne</span></td></tr>
-            <tr><td class="diff_next" id="difflib_chg_to0__1"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">motron&nbsp;launch&nbsp;recipe,&nbsp;its&nbsp;native&nbsp;streaming&nbsp;path,&nbsp;its&nbsp;tuning&nbsp;options,&nbsp;and&nbsp;its&nbsp;limits.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_3">3</td><td>Prerequisites</td><td class="diff_next"></td><td class="diff_header" id="to0_3">3</td><td>Prerequisites</td></tr>
-            <tr><td class="diff_next"><a href="#difflib_chg_to0__2">n</a></td><td class="diff_header" id="from0_4">4</td><td><span class="diff_chg">F</span>ollow&nbsp;Installation,&nbsp;then&nbsp;run&nbsp;the&nbsp;examples&nbsp;from&nbsp;the&nbsp;repository&nbsp;root.&nbsp;Use&nbsp;the&nbsp;repository’s&nbsp;</td><td class="diff_next"><a href="#difflib_chg_to0__2">n</a></td><td class="diff_header" id="to0_4">4</td><td><span class="diff_chg">Install&nbsp;sglang-omni&nbsp;by&nbsp;f</span>ollow<span class="diff_add">ing</span>&nbsp;Installation,&nbsp;then&nbsp;run&nbsp;the&nbsp;examples&nbsp;from&nbsp;the&nbsp;repository&nbsp;r</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>pinned&nbsp;Transformers&nbsp;version;&nbsp;the&nbsp;Nemotron&nbsp;compatibility&nbsp;implementation&nbsp;is&nbsp;included.</td><td class="diff_next"></td><td class="diff_header">></td><td>oot.&nbsp;Use&nbsp;the&nbsp;repository’s&nbsp;pinned&nbsp;Transformers&nbsp;version;&nbsp;the&nbsp;Nemotron&nbsp;compatibility&nbsp;implemen</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td>tation&nbsp;is&nbsp;included.</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_5">5</td><td>For&nbsp;Intel&nbsp;GPUs,&nbsp;follow&nbsp;the&nbsp;Nemotron&nbsp;3.5&nbsp;ASR&nbsp;XPU&nbsp;recipe.</td><td class="diff_next"></td><td class="diff_header" id="to0_5">5</td><td>For&nbsp;Intel&nbsp;GPUs,&nbsp;follow&nbsp;the&nbsp;Nemotron&nbsp;3.5&nbsp;ASR&nbsp;XPU&nbsp;recipe.</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_6">6</td><td>Server&nbsp;Configuration</td><td class="diff_next"></td><td class="diff_header" id="to0_6">6</td><td>Server&nbsp;Configuration</td></tr>
-            <tr><td class="diff_next" id="difflib_chg_to0__2"></td><td class="diff_header" id="from0_7">7</td><td>The&nbsp;default&nbsp;pipeline&nbsp;runs&nbsp;one&nbsp;ASR&nbsp;stage&nbsp;on&nbsp;one&nbsp;GPU&nbsp;in&nbsp;float32:</td><td class="diff_next"></td><td class="diff_header" id="to0_7">7</td><td>The&nbsp;default&nbsp;pipeline&nbsp;runs&nbsp;one&nbsp;ASR&nbsp;stage&nbsp;on&nbsp;one&nbsp;GPU&nbsp;in&nbsp;float32:</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_8">8</td><td>sgl-omni&nbsp;serve&nbsp;\&nbsp;--model-path&nbsp;nvidia/nemotron-3.5-asr-streaming-0.6b&nbsp;\&nbsp;--port&nbsp;8000</td><td class="diff_next"></td><td class="diff_header" id="to0_8">8</td><td>sgl-omni&nbsp;serve&nbsp;\&nbsp;--model-path&nbsp;nvidia/nemotron-3.5-asr-streaming-0.6b&nbsp;\&nbsp;--port&nbsp;8000</td></tr>
-            <tr><td class="diff_next"><a href="#difflib_chg_to0__3">n</a></td><td class="diff_header"></td><td></td><td class="diff_next"><a href="#difflib_chg_to0__3">n</a></td><td class="diff_header" id="to0_9">9</td><td><span class="diff_add">Add&nbsp;--enable-realtime&nbsp;when&nbsp;the&nbsp;server&nbsp;should&nbsp;also&nbsp;accept&nbsp;live&nbsp;audio;&nbsp;see&nbsp;Native&nbsp;Streaming.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">&nbsp;Startup&nbsp;captures&nbsp;the&nbsp;streaming&nbsp;encoder&nbsp;CUDA&nbsp;graphs,&nbsp;so&nbsp;wait&nbsp;in&nbsp;another&nbsp;terminal&nbsp;until&nbsp;/he</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">alth&nbsp;returns&nbsp;HTTP&nbsp;200:</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_10">10</td><td><span class="diff_add">curl&nbsp;-i&nbsp;http://localhost:8000/health</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_11">11</td><td><span class="diff_add">The&nbsp;stage&nbsp;options,&nbsp;from&nbsp;the&nbsp;encoder&nbsp;right&nbsp;context&nbsp;to&nbsp;the&nbsp;session&nbsp;budgets,&nbsp;are&nbsp;listed&nbsp;under</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">&nbsp;Tuning;&nbsp;the&nbsp;defaults&nbsp;serve&nbsp;one&nbsp;GPU&nbsp;as&nbsp;they&nbsp;are.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_12">12</td><td><span class="diff_add">Within&nbsp;each&nbsp;scheduler&nbsp;batch,&nbsp;complete-file&nbsp;requests&nbsp;with&nbsp;the&nbsp;same&nbsp;max_new_tokens&nbsp;value&nbsp;sha</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">re&nbsp;one&nbsp;model&nbsp;generate()&nbsp;call.&nbsp;Different&nbsp;token&nbsp;limits&nbsp;are&nbsp;processed&nbsp;in&nbsp;separate&nbsp;batches&nbsp;to&nbsp;</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">preserve&nbsp;each&nbsp;request’s&nbsp;output&nbsp;limit.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_13">13</td><td><span class="diff_add">Transcribe&nbsp;Audio</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_14">14</td><td><span class="diff_add">Upload&nbsp;a&nbsp;complete&nbsp;audio&nbsp;file;&nbsp;the&nbsp;server&nbsp;converts&nbsp;it&nbsp;to&nbsp;mono&nbsp;16&nbsp;kHz&nbsp;audio:</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_15">15</td><td><span class="diff_add">curl&nbsp;http://localhost:8000/v1/audio/transcriptions&nbsp;\&nbsp;-F&nbsp;model=nvidia/nemotron-3.5-asr-stre</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">aming-0.6b&nbsp;\&nbsp;-F&nbsp;file=@tests/data/query_to_cars.wav&nbsp;\&nbsp;-F&nbsp;language=auto&nbsp;\&nbsp;-F&nbsp;response_format</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">=verbose_json</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_16">16</td><td><span class="diff_add">verbose_json&nbsp;adds&nbsp;the&nbsp;duration&nbsp;and&nbsp;language&nbsp;information&nbsp;to&nbsp;the&nbsp;transcript;&nbsp;text&nbsp;returns&nbsp;th</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">e&nbsp;transcript&nbsp;alone,&nbsp;and&nbsp;json&nbsp;returns&nbsp;it&nbsp;as&nbsp;a&nbsp;JSON&nbsp;response.&nbsp;Locale&nbsp;tags&nbsp;are&nbsp;removed&nbsp;from&nbsp;t</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">he&nbsp;transcript.&nbsp;With&nbsp;language=auto,&nbsp;the&nbsp;response&nbsp;reports&nbsp;a&nbsp;language&nbsp;when&nbsp;the&nbsp;model&nbsp;emits&nbsp;on</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">e&nbsp;unambiguous&nbsp;locale&nbsp;tag.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_17">17</td><td><span class="diff_add">The&nbsp;Python&nbsp;client&nbsp;and&nbsp;the&nbsp;SSE&nbsp;delta&nbsp;stream&nbsp;follow&nbsp;the&nbsp;same&nbsp;shape&nbsp;as&nbsp;every&nbsp;other&nbsp;ASR&nbsp;pipeli</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ne;&nbsp;see&nbsp;ASR&nbsp;Model&nbsp;Usage.&nbsp;Setting&nbsp;stream=true&nbsp;streams&nbsp;the&nbsp;response&nbsp;to&nbsp;a&nbsp;complete&nbsp;uploaded&nbsp;f</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ile&nbsp;and&nbsp;accepts&nbsp;only&nbsp;the&nbsp;json&nbsp;and&nbsp;text&nbsp;formats.&nbsp;It&nbsp;does&nbsp;not&nbsp;select&nbsp;native&nbsp;PCM&nbsp;input;&nbsp;for&nbsp;l</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ive&nbsp;audio,&nbsp;use&nbsp;Native&nbsp;Streaming.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_18">18</td><td><span class="diff_add">Request&nbsp;Parameters</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_19">19</td><td><span class="diff_add">The&nbsp;table&nbsp;lists&nbsp;only&nbsp;Nemotron-specific&nbsp;behavior.&nbsp;For&nbsp;the&nbsp;shared&nbsp;fields&nbsp;file,&nbsp;model,&nbsp;and&nbsp;st</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ream,&nbsp;see&nbsp;ASR&nbsp;Model&nbsp;Usage.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_20">20</td><td><span class="diff_add">Parameter</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_21">21</td><td><span class="diff_add">Default</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_22">22</td><td><span class="diff_add">Description</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_23">23</td><td><span class="diff_add">language</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_24">24</td><td><span class="diff_add">auto</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_25">25</td><td><span class="diff_add">Checkpoint-defined&nbsp;locale&nbsp;or&nbsp;language&nbsp;code,&nbsp;matched&nbsp;case-insensitively;&nbsp;auto&nbsp;enables&nbsp;langu</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">age&nbsp;detection</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_26">26</td><td><span class="diff_add">response_format</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_27">27</td><td><span class="diff_add">json</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_28">28</td><td><span class="diff_add">json,&nbsp;verbose_json,&nbsp;or&nbsp;text;&nbsp;streaming&nbsp;responses&nbsp;accept&nbsp;only&nbsp;json&nbsp;or&nbsp;text</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_29">29</td><td><span class="diff_add">temperature</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_30">30</td><td><span class="diff_add">0</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_31">31</td><td><span class="diff_add">Greedy&nbsp;RNN-T&nbsp;decoding&nbsp;only;&nbsp;non-zero&nbsp;values&nbsp;are&nbsp;rejected</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_32">32</td><td><span class="diff_add">max_new_tokens</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_33">33</td><td><span class="diff_add">model&nbsp;default</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_34">34</td><td><span class="diff_add">Optional&nbsp;positive&nbsp;output-token&nbsp;limit</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_35">35</td><td><span class="diff_add">prompt</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_36">36</td><td><span class="diff_add">unset</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_37">37</td><td><span class="diff_add">Text&nbsp;prompts&nbsp;are&nbsp;unsupported;&nbsp;non-empty&nbsp;values&nbsp;are&nbsp;rejected</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_38">38</td><td><span class="diff_add">Supported&nbsp;language&nbsp;values&nbsp;come&nbsp;from&nbsp;the&nbsp;checkpoint’s&nbsp;prompt&nbsp;dictionary,&nbsp;and&nbsp;unsupported&nbsp;va</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">lues&nbsp;fail&nbsp;before&nbsp;model&nbsp;inference.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_39">39</td><td><span class="diff_add">Native&nbsp;Streaming</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_40">40</td><td><span class="diff_add">Start&nbsp;the&nbsp;server&nbsp;with&nbsp;--enable-realtime,&nbsp;then&nbsp;connect&nbsp;to&nbsp;/v1/realtime?model=nvidia/nemotro</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">n-3.5-asr-streaming-0.6b.&nbsp;This&nbsp;uses&nbsp;the&nbsp;shared&nbsp;native&nbsp;path&nbsp;(default&nbsp;intent=conversation)&nbsp;f</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">or&nbsp;ASR&nbsp;text.&nbsp;It&nbsp;does&nbsp;not&nbsp;add&nbsp;support&nbsp;for&nbsp;intent=transcription,&nbsp;VAD,&nbsp;manual&nbsp;commit,&nbsp;or&nbsp;conv</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ersation&nbsp;generation.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_41">41</td><td><span class="diff_add">A&nbsp;session&nbsp;accepts&nbsp;16&nbsp;kHz&nbsp;mono&nbsp;PCM16&nbsp;and&nbsp;returns&nbsp;text.&nbsp;Language&nbsp;is&nbsp;auto&nbsp;and&nbsp;decoding&nbsp;uses&nbsp;t</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">he&nbsp;model&nbsp;default:&nbsp;the&nbsp;shared&nbsp;session&nbsp;schema&nbsp;has&nbsp;no&nbsp;language&nbsp;or&nbsp;max_new_tokens&nbsp;fields,&nbsp;and&nbsp;</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">instructions&nbsp;are&nbsp;rejected.&nbsp;The&nbsp;file&nbsp;transcription&nbsp;parameters&nbsp;above&nbsp;do&nbsp;not&nbsp;apply&nbsp;to&nbsp;a&nbsp;sessi</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">on.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_42">42</td><td><span class="diff_add">Run&nbsp;this&nbsp;example&nbsp;with&nbsp;a&nbsp;mono&nbsp;16&nbsp;kHz&nbsp;PCM16&nbsp;WAV&nbsp;file:</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_43">43</td><td><span class="diff_add">import&nbsp;asyncio&nbsp;import&nbsp;base64&nbsp;import&nbsp;json&nbsp;import&nbsp;wave&nbsp;import&nbsp;websockets&nbsp;async&nbsp;def&nbsp;transcrib</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">e(path:&nbsp;str)&nbsp;-&gt;&nbsp;None:&nbsp;with&nbsp;wave.open(path,&nbsp;"rb")&nbsp;as&nbsp;audio:&nbsp;assert&nbsp;(audio.getnchannels(),&nbsp;a</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">udio.getsampwidth(),&nbsp;audio.getframerate())&nbsp;==&nbsp;(1,&nbsp;2,&nbsp;16000)&nbsp;pcm&nbsp;=&nbsp;audio.readframes(audio.g</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">etnframes())&nbsp;url&nbsp;=&nbsp;"ws://localhost:8000/v1/realtime?model=nvidia/nemotron-3.5-asr-streamin</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">g-0.6b"&nbsp;async&nbsp;with&nbsp;websockets.connect(url)&nbsp;as&nbsp;websocket:&nbsp;assert&nbsp;json.loads(await&nbsp;websocket</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">.recv())["type"]&nbsp;==&nbsp;"session.created"&nbsp;await&nbsp;websocket.send(json.dumps({&nbsp;"event_id":&nbsp;"confi</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">gure",&nbsp;"type":&nbsp;"session.update",&nbsp;"session":&nbsp;{"output_modalities":&nbsp;["text"]},&nbsp;}))&nbsp;assert&nbsp;js</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">on.loads(await&nbsp;websocket.recv())["type"]&nbsp;==&nbsp;"session.updated"&nbsp;async&nbsp;def&nbsp;receive()&nbsp;-&gt;&nbsp;None:</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">&nbsp;while&nbsp;True:&nbsp;event&nbsp;=&nbsp;json.loads(await&nbsp;websocket.recv())&nbsp;if&nbsp;event["type"]&nbsp;==&nbsp;"error":&nbsp;raise</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">&nbsp;RuntimeError(event)&nbsp;elif&nbsp;event["type"]&nbsp;==&nbsp;"response.output_text.delta":&nbsp;print(event["delt</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">a"],&nbsp;end="",&nbsp;flush=True)&nbsp;elif&nbsp;event["type"]&nbsp;==&nbsp;"response.output_text.done":&nbsp;print("\nFinal</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">:",&nbsp;event["text"])&nbsp;elif&nbsp;event["type"]&nbsp;==&nbsp;"sglang.input_audio.drained":&nbsp;return&nbsp;else:&nbsp;pass&nbsp;r</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">eader&nbsp;=&nbsp;asyncio.create_task(receive())&nbsp;for&nbsp;sequence,&nbsp;offset&nbsp;in&nbsp;enumerate(range(0,&nbsp;len(pcm)</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">,&nbsp;640)):&nbsp;await&nbsp;websocket.send(json.dumps({&nbsp;"event_id":&nbsp;f"audio-{sequence}",&nbsp;"type":&nbsp;"input</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">_audio_buffer.append",&nbsp;"audio":&nbsp;base64.b64encode(pcm[offset:offset&nbsp;+&nbsp;640]).decode(),&nbsp;"sgla</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ng":&nbsp;{"seq":&nbsp;sequence},&nbsp;}))&nbsp;await&nbsp;asyncio.sleep(0.02)&nbsp;await&nbsp;websocket.send(json.dumps({&nbsp;"e</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">vent_id":&nbsp;"end",&nbsp;"type":&nbsp;"sglang.input_audio.end",&nbsp;}))&nbsp;await&nbsp;reader&nbsp;await&nbsp;websocket.send(j</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">son.dumps({&nbsp;"event_id":&nbsp;"close",&nbsp;"type":&nbsp;"session.close",&nbsp;}))&nbsp;while&nbsp;json.loads(await&nbsp;webso</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">cket.recv())["type"]&nbsp;!=&nbsp;"session.closed":&nbsp;pass&nbsp;asyncio.run(transcribe("tests/data/query_to</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">_draw.wav"))</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_44">44</td><td><span class="diff_add">The&nbsp;client&nbsp;follows&nbsp;the&nbsp;native&nbsp;event&nbsp;sequence&nbsp;from&nbsp;the&nbsp;Full-Duplex&nbsp;Guide.&nbsp;It&nbsp;configures&nbsp;the</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">&nbsp;session&nbsp;after&nbsp;session.created&nbsp;and&nbsp;appends&nbsp;audio&nbsp;as&nbsp;it&nbsp;is&nbsp;captured.&nbsp;It&nbsp;then&nbsp;sends&nbsp;sglang.i</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">nput_audio.end,&nbsp;waits&nbsp;for&nbsp;sglang.input_audio.drained,&nbsp;and&nbsp;closes.&nbsp;The&nbsp;session&nbsp;rules&nbsp;specif</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ic&nbsp;to&nbsp;Nemotron&nbsp;are:</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_45">45</td><td><span class="diff_add">One&nbsp;session&nbsp;is&nbsp;one&nbsp;recognition&nbsp;stream.&nbsp;Open&nbsp;a&nbsp;new&nbsp;session&nbsp;for&nbsp;another&nbsp;recognition&nbsp;stream.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_46">46</td><td><span class="diff_add">The&nbsp;end&nbsp;of&nbsp;input&nbsp;flushes&nbsp;a&nbsp;residual&nbsp;window&nbsp;and&nbsp;emits&nbsp;exactly&nbsp;one&nbsp;final&nbsp;transcript,&nbsp;includi</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ng&nbsp;an&nbsp;empty&nbsp;final&nbsp;for&nbsp;an&nbsp;empty&nbsp;stream.&nbsp;Audio&nbsp;sent&nbsp;after&nbsp;the&nbsp;end&nbsp;is&nbsp;rejected.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_47">47</td><td><span class="diff_add">Closing&nbsp;or&nbsp;disconnecting&nbsp;cancels&nbsp;the&nbsp;stream&nbsp;and&nbsp;releases&nbsp;its&nbsp;state;&nbsp;it&nbsp;does&nbsp;not&nbsp;flush.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_48">48</td><td><span class="diff_add">Clearing&nbsp;the&nbsp;input&nbsp;buffer&nbsp;discards&nbsp;only&nbsp;the&nbsp;PCM&nbsp;still&nbsp;pending&nbsp;in&nbsp;the&nbsp;realtime&nbsp;runtime.&nbsp;An&nbsp;</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">active&nbsp;unit&nbsp;and&nbsp;the&nbsp;model&nbsp;caches&nbsp;already&nbsp;submitted&nbsp;to&nbsp;the&nbsp;stage&nbsp;are&nbsp;preserved.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_49">49</td><td><span class="diff_add">The&nbsp;20&nbsp;ms&nbsp;native&nbsp;unit&nbsp;is&nbsp;an&nbsp;input&nbsp;operation,&nbsp;not&nbsp;a&nbsp;model&nbsp;window&nbsp;or&nbsp;a&nbsp;first&nbsp;text&nbsp;latency&nbsp;gu</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">arantee.&nbsp;Short&nbsp;units&nbsp;complete&nbsp;without&nbsp;waiting&nbsp;for&nbsp;a&nbsp;future&nbsp;window;&nbsp;long&nbsp;appends&nbsp;drain&nbsp;all&nbsp;</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">currently&nbsp;runnable&nbsp;windows.&nbsp;Deployment&nbsp;callers&nbsp;can&nbsp;configure&nbsp;native_unit_ms&nbsp;on&nbsp;create_real</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">time_deployment.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_50">50</td><td><span class="diff_add">Tuning</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_9">9</td><td>Tune&nbsp;the&nbsp;ASR&nbsp;stage&nbsp;with&nbsp;--asr.factory.*&nbsp;flags:</td><td class="diff_next"></td><td class="diff_header" id="to0_51">51</td><td>Tune&nbsp;the&nbsp;ASR&nbsp;stage&nbsp;with&nbsp;--asr.factory.*&nbsp;flags:</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_10">10</td><td>Option</td><td class="diff_next"></td><td class="diff_header" id="to0_52">52</td><td>Option</td></tr>
-        </tbody>        
-        <tbody>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_49">49</td><td>For&nbsp;example:</td><td class="diff_next"></td><td class="diff_header" id="to0_91">91</td><td>For&nbsp;example:</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_50">50</td><td>sgl-omni&nbsp;serve&nbsp;\&nbsp;--model-path&nbsp;nvidia/nemotron-3.5-asr-streaming-0.6b&nbsp;\&nbsp;--asr.factory.num_l</td><td class="diff_next"></td><td class="diff_header" id="to0_92">92</td><td>sgl-omni&nbsp;serve&nbsp;\&nbsp;--model-path&nbsp;nvidia/nemotron-3.5-asr-streaming-0.6b&nbsp;\&nbsp;--asr.factory.num_l</td></tr>
-            <tr><td class="diff_next" id="difflib_chg_to0__3"></td><td class="diff_header">></td><td>ookahead_tokens&nbsp;3&nbsp;\&nbsp;--asr.factory.max_batch_size&nbsp;8&nbsp;\&nbsp;--asr.factory.max_batch_wait_ms&nbsp;2&nbsp;\&nbsp;-</td><td class="diff_next"></td><td class="diff_header">></td><td>ookahead_tokens&nbsp;3&nbsp;\&nbsp;--asr.factory.max_batch_size&nbsp;8&nbsp;\&nbsp;--asr.factory.max_batch_wait_ms&nbsp;2&nbsp;\&nbsp;-</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>-port&nbsp;8000</td><td class="diff_next"></td><td class="diff_header">></td><td>-port&nbsp;8000</td></tr>
-            <tr><td class="diff_next"><a href="#difflib_chg_to0__4">n</a></td><td class="diff_header" id="from0_51">51</td><td><span class="diff_sub">Within&nbsp;each&nbsp;scheduler&nbsp;batch,&nbsp;complete-file&nbsp;requests&nbsp;with&nbsp;the&nbsp;same&nbsp;max_new_tokens&nbsp;value&nbsp;sha</span></td><td class="diff_next"><a href="#difflib_chg_to0__4">n</a></td><td class="diff_header" id="to0_93">93</td><td><span class="diff_add">Batching&nbsp;across&nbsp;sessions</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">re&nbsp;one&nbsp;model&nbsp;generate()&nbsp;call.&nbsp;Different&nbsp;token&nbsp;limits&nbsp;are&nbsp;processed&nbsp;in&nbsp;separate&nbsp;batches&nbsp;to&nbsp;</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">preserve&nbsp;each&nbsp;request’s&nbsp;output&nbsp;limit.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_52">52</td><td><span class="diff_sub">Transcribe&nbsp;Audio</span></td><td class="diff_next"></td><td class="diff_header" id="to0_94">94</td><td><span class="diff_add">Each&nbsp;ASR&nbsp;replica&nbsp;owns&nbsp;one&nbsp;engine&nbsp;and&nbsp;one&nbsp;model&nbsp;thread.&nbsp;Different&nbsp;sessions&nbsp;share&nbsp;model&nbsp;batc</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">hes&nbsp;while&nbsp;retaining&nbsp;separate&nbsp;attention,&nbsp;convolution&nbsp;and&nbsp;RNN-T&nbsp;caches.&nbsp;session_max_concurre</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ncy&nbsp;hook&nbsp;threads&nbsp;plus&nbsp;one&nbsp;inbox&nbsp;bridge&nbsp;thread&nbsp;feed&nbsp;that&nbsp;engine;&nbsp;when&nbsp;the&nbsp;concurrency&nbsp;is&nbsp;sm</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">aller&nbsp;than&nbsp;max_batch_size,&nbsp;the&nbsp;public&nbsp;path&nbsp;cannot&nbsp;submit&nbsp;a&nbsp;full&nbsp;batch.&nbsp;Replicas&nbsp;do&nbsp;not&nbsp;sha</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">re&nbsp;batches.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_53">53</td><td><span class="diff_sub">Upload&nbsp;a&nbsp;complete&nbsp;audio&nbsp;file;&nbsp;the&nbsp;server&nbsp;converts&nbsp;it&nbsp;to&nbsp;mono&nbsp;16&nbsp;kHz&nbsp;audio:</span></td><td class="diff_next"></td><td class="diff_header" id="to0_95">95</td><td><span class="diff_add">Offline&nbsp;and&nbsp;streaming&nbsp;work&nbsp;alternate&nbsp;at&nbsp;batch&nbsp;boundaries&nbsp;when&nbsp;both&nbsp;are&nbsp;ready;&nbsp;a&nbsp;long&nbsp;offli</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ne&nbsp;forward&nbsp;cannot&nbsp;be&nbsp;preempted.&nbsp;max_batch_wait_ms&nbsp;is&nbsp;a&nbsp;collection&nbsp;deadline,&nbsp;not&nbsp;an&nbsp;end-to-</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">end&nbsp;latency&nbsp;bound.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_54">54</td><td><span class="diff_sub">curl&nbsp;http://localhost:8000/v1/audio/transcriptions&nbsp;\&nbsp;-F&nbsp;model=nvidia/nemotron-3.5-asr-stre</span></td><td class="diff_next"></td><td class="diff_header" id="to0_96">96</td><td><span class="diff_add">Session&nbsp;budgets</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">aming-0.6b&nbsp;\&nbsp;-F&nbsp;file=@tests/data/query_to_cars.wav&nbsp;\&nbsp;-F&nbsp;language=auto&nbsp;\&nbsp;-F&nbsp;response_format</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">=verbose_json</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_55">55</td><td><span class="diff_sub">Use&nbsp;response_format=text&nbsp;for&nbsp;the&nbsp;transcript&nbsp;alone,&nbsp;or&nbsp;json&nbsp;for&nbsp;a&nbsp;JSON&nbsp;response.&nbsp;verbose_js</span></td><td class="diff_next"></td><td class="diff_header" id="to0_97">97</td><td><span class="diff_add">Model&nbsp;task,&nbsp;PCM,&nbsp;cache&nbsp;reservation,&nbsp;token&nbsp;history&nbsp;and&nbsp;text&nbsp;budgets&nbsp;are&nbsp;bounded&nbsp;by&nbsp;the&nbsp;opti</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">on&nbsp;also&nbsp;includes&nbsp;duration&nbsp;and&nbsp;language&nbsp;information.&nbsp;Locale&nbsp;tags&nbsp;are&nbsp;removed&nbsp;from&nbsp;the&nbsp;trans</span></td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ons&nbsp;above.&nbsp;Usage&nbsp;reports&nbsp;the&nbsp;actual&nbsp;persistent&nbsp;cache,&nbsp;history&nbsp;and&nbsp;PCM&nbsp;bytes;&nbsp;batch&nbsp;tempora</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">cript.&nbsp;With&nbsp;language=auto,&nbsp;the&nbsp;response&nbsp;reports&nbsp;a&nbsp;language&nbsp;when&nbsp;the&nbsp;model&nbsp;emits&nbsp;one&nbsp;unambi</span></td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ries&nbsp;and&nbsp;shared&nbsp;weights&nbsp;are&nbsp;measured&nbsp;separately&nbsp;at&nbsp;process&nbsp;level.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">guous&nbsp;locale&nbsp;tag.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_56">56</td><td><span class="diff_sub">Request&nbsp;Parameters</span></td><td class="diff_next"></td><td class="diff_header" id="to0_98">98</td><td><span class="diff_add">When&nbsp;an&nbsp;explicit&nbsp;internal-session&nbsp;token&nbsp;limit&nbsp;is&nbsp;reached,&nbsp;later&nbsp;PCM&nbsp;is&nbsp;validated&nbsp;and&nbsp;count</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ed&nbsp;toward&nbsp;duration&nbsp;without&nbsp;further&nbsp;inference&nbsp;or&nbsp;buffering.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_57">57</td><td><span class="diff_sub">Parameter</span></td><td class="diff_next"></td><td class="diff_header" id="to0_99">99</td><td><span class="diff_add">Budget&nbsp;errors&nbsp;after&nbsp;stage&nbsp;acceptance&nbsp;terminate&nbsp;the&nbsp;stream;&nbsp;they&nbsp;are&nbsp;not&nbsp;a&nbsp;promise&nbsp;that&nbsp;ret</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">rying&nbsp;the&nbsp;same&nbsp;seq&nbsp;is&nbsp;safe.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_58">58</td><td><span class="diff_sub">Default</span></td><td class="diff_next"></td><td class="diff_header" id="to0_100">100</td><td><span class="diff_add">Public&nbsp;admission&nbsp;rejection&nbsp;follows&nbsp;the&nbsp;shared&nbsp;runtime’s&nbsp;sequence/retry&nbsp;contract.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_59">59</td><td><span class="diff_sub">Description</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_60">60</td><td><span class="diff_sub">file</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_61">61</td><td><span class="diff_sub">required</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_62">62</td><td><span class="diff_sub">Audio&nbsp;file&nbsp;uploaded&nbsp;as&nbsp;multipart&nbsp;form&nbsp;data</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_63">63</td><td><span class="diff_sub">model</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_64">64</td><td><span class="diff_sub">server&nbsp;default</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_65">65</td><td><span class="diff_sub">Model&nbsp;identifier</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_66">66</td><td><span class="diff_sub">language</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_67">67</td><td><span class="diff_sub">auto</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_68">68</td><td><span class="diff_sub">Checkpoint-defined&nbsp;locale&nbsp;or&nbsp;language&nbsp;code,&nbsp;matched&nbsp;case-insensitively;&nbsp;auto&nbsp;enables&nbsp;langu</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">age&nbsp;detection</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_69">69</td><td><span class="diff_sub">response_format</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_70">70</td><td><span class="diff_sub">json</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_71">71</td><td><span class="diff_sub">json,&nbsp;verbose_json,&nbsp;or&nbsp;text;&nbsp;streaming&nbsp;responses&nbsp;accept&nbsp;only&nbsp;json&nbsp;or&nbsp;text</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_72">72</td><td><span class="diff_sub">temperature</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_73">73</td><td><span class="diff_sub">0</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_74">74</td><td><span class="diff_sub">Greedy&nbsp;RNN-T&nbsp;decoding&nbsp;only;&nbsp;non-zero&nbsp;values&nbsp;are&nbsp;rejected</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_75">75</td><td><span class="diff_sub">max_new_tokens</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_76">76</td><td><span class="diff_sub">model&nbsp;default</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_77">77</td><td><span class="diff_sub">Optional&nbsp;positive&nbsp;output-token&nbsp;limit</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_78">78</td><td><span class="diff_sub">prompt</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_79">79</td><td><span class="diff_sub">unset</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_80">80</td><td><span class="diff_sub">Text&nbsp;prompts&nbsp;are&nbsp;unsupported;&nbsp;non-empty&nbsp;values&nbsp;are&nbsp;rejected</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_81">81</td><td><span class="diff_sub">stream</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_82">82</td><td><span class="diff_sub">false</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_83">83</td><td><span class="diff_sub">Stream&nbsp;the&nbsp;HTTP&nbsp;response&nbsp;after&nbsp;a&nbsp;complete&nbsp;file&nbsp;upload;&nbsp;see&nbsp;below</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_84">84</td><td><span class="diff_sub">Supported&nbsp;language&nbsp;values&nbsp;come&nbsp;from&nbsp;the&nbsp;checkpoint’s&nbsp;prompt&nbsp;dictionary.&nbsp;Unsupported&nbsp;values</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">&nbsp;fail&nbsp;before&nbsp;model&nbsp;inference.&nbsp;Nemotron&nbsp;supports&nbsp;transcription&nbsp;only;&nbsp;/v1/audio/translations</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">&nbsp;returns&nbsp;HTTP&nbsp;400.&nbsp;Segment&nbsp;timestamps,&nbsp;SRT/VTT&nbsp;output,&nbsp;and&nbsp;speaker&nbsp;diarization&nbsp;are&nbsp;not&nbsp;sup</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ported.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_85">85</td><td><span class="diff_sub">Native&nbsp;Streaming</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_86">86</td><td><span class="diff_sub">Enable&nbsp;realtime&nbsp;on&nbsp;the&nbsp;server&nbsp;with&nbsp;--enable-realtime,&nbsp;then&nbsp;connect&nbsp;to&nbsp;/v1/realtime?model=n</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">vidia/nemotron-3.5-asr-streaming-0.6b.&nbsp;This&nbsp;uses&nbsp;the&nbsp;shared&nbsp;native&nbsp;path&nbsp;(default&nbsp;intent=co</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">nversation)&nbsp;for&nbsp;ASR&nbsp;text.&nbsp;It&nbsp;does&nbsp;not&nbsp;add&nbsp;support&nbsp;for&nbsp;intent=transcription,&nbsp;VAD,&nbsp;manual&nbsp;co</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">mmit,&nbsp;or&nbsp;conversation&nbsp;generation.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_87">87</td><td><span class="diff_sub">The&nbsp;public&nbsp;configuration&nbsp;accepts&nbsp;16&nbsp;kHz&nbsp;mono&nbsp;PCM16&nbsp;and&nbsp;text&nbsp;output.&nbsp;Language&nbsp;is&nbsp;auto&nbsp;and&nbsp;d</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ecoding&nbsp;uses&nbsp;the&nbsp;model&nbsp;default;&nbsp;the&nbsp;shared&nbsp;schema&nbsp;has&nbsp;no&nbsp;language&nbsp;or&nbsp;max_new_tokens&nbsp;fields</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">.&nbsp;Instructions&nbsp;are&nbsp;unsupported.&nbsp;Ordinary&nbsp;file&nbsp;transcription&nbsp;parameters&nbsp;above&nbsp;are&nbsp;unchanged</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_88">88</td><td><span class="diff_sub">Run&nbsp;this&nbsp;example&nbsp;with&nbsp;a&nbsp;mono&nbsp;16&nbsp;kHz&nbsp;PCM16&nbsp;WAV&nbsp;file:</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_89">89</td><td><span class="diff_sub">import&nbsp;asyncio&nbsp;import&nbsp;base64&nbsp;import&nbsp;json&nbsp;import&nbsp;wave&nbsp;import&nbsp;websockets&nbsp;async&nbsp;def&nbsp;transcrib</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">e(path:&nbsp;str)&nbsp;-&gt;&nbsp;None:&nbsp;with&nbsp;wave.open(path,&nbsp;"rb")&nbsp;as&nbsp;audio:&nbsp;assert&nbsp;(audio.getnchannels(),&nbsp;a</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">udio.getsampwidth(),&nbsp;audio.getframerate())&nbsp;==&nbsp;(1,&nbsp;2,&nbsp;16000)&nbsp;pcm&nbsp;=&nbsp;audio.readframes(audio.g</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">etnframes())&nbsp;url&nbsp;=&nbsp;"ws://localhost:8000/v1/realtime?model=nvidia/nemotron-3.5-asr-streamin</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">g-0.6b"&nbsp;async&nbsp;with&nbsp;websockets.connect(url)&nbsp;as&nbsp;websocket:&nbsp;assert&nbsp;json.loads(await&nbsp;websocket</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">.recv())["type"]&nbsp;==&nbsp;"session.created"&nbsp;await&nbsp;websocket.send(json.dumps({&nbsp;"event_id":&nbsp;"confi</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">gure",&nbsp;"type":&nbsp;"session.update",&nbsp;"session":&nbsp;{"output_modalities":&nbsp;["text"]},&nbsp;}))&nbsp;assert&nbsp;js</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">on.loads(await&nbsp;websocket.recv())["type"]&nbsp;==&nbsp;"session.updated"&nbsp;async&nbsp;def&nbsp;receive()&nbsp;-&gt;&nbsp;None:</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">&nbsp;while&nbsp;True:&nbsp;event&nbsp;=&nbsp;json.loads(await&nbsp;websocket.recv())&nbsp;if&nbsp;event["type"]&nbsp;==&nbsp;"error":&nbsp;raise</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">&nbsp;RuntimeError(event)&nbsp;elif&nbsp;event["type"]&nbsp;==&nbsp;"response.output_text.delta":&nbsp;print(event["delt</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">a"],&nbsp;end="",&nbsp;flush=True)&nbsp;elif&nbsp;event["type"]&nbsp;==&nbsp;"response.output_text.done":&nbsp;print("\nFinal</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">:",&nbsp;event["text"])&nbsp;elif&nbsp;event["type"]&nbsp;==&nbsp;"sglang.input_audio.drained":&nbsp;return&nbsp;else:&nbsp;pass&nbsp;r</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">eader&nbsp;=&nbsp;asyncio.create_task(receive())&nbsp;for&nbsp;sequence,&nbsp;offset&nbsp;in&nbsp;enumerate(range(0,&nbsp;len(pcm)</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">,&nbsp;640)):&nbsp;await&nbsp;websocket.send(json.dumps({&nbsp;"event_id":&nbsp;f"audio-{sequence}",&nbsp;"type":&nbsp;"input</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">_audio_buffer.append",&nbsp;"audio":&nbsp;base64.b64encode(pcm[offset:offset&nbsp;+&nbsp;640]).decode(),&nbsp;"sgla</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ng":&nbsp;{"seq":&nbsp;sequence},&nbsp;}))&nbsp;await&nbsp;asyncio.sleep(0.02)&nbsp;await&nbsp;websocket.send(json.dumps({&nbsp;"e</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">vent_id":&nbsp;"end",&nbsp;"type":&nbsp;"sglang.input_audio.end",&nbsp;}))&nbsp;await&nbsp;reader&nbsp;await&nbsp;websocket.send(j</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">son.dumps({&nbsp;"event_id":&nbsp;"close",&nbsp;"type":&nbsp;"session.close",&nbsp;}))&nbsp;while&nbsp;json.loads(await&nbsp;webso</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">cket.recv())["type"]&nbsp;!=&nbsp;"session.closed":&nbsp;pass&nbsp;asyncio.run(transcribe("tests/data/query_to</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">_draw.wav"))</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_90">90</td><td><span class="diff_sub">One&nbsp;session&nbsp;is&nbsp;one&nbsp;recognition&nbsp;stream.&nbsp;EOS&nbsp;flushes&nbsp;a&nbsp;residual&nbsp;window&nbsp;and&nbsp;emits&nbsp;exactly&nbsp;one</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">&nbsp;final,&nbsp;including&nbsp;an&nbsp;empty&nbsp;final&nbsp;for&nbsp;an&nbsp;empty&nbsp;stream.&nbsp;Audio&nbsp;after&nbsp;EOS&nbsp;is&nbsp;rejected.&nbsp;Close/d</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">isconnect&nbsp;cancels&nbsp;and&nbsp;releases&nbsp;state;&nbsp;it&nbsp;does&nbsp;not&nbsp;flush.&nbsp;Clear&nbsp;only&nbsp;discards&nbsp;PCM&nbsp;still&nbsp;pen</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ding&nbsp;in&nbsp;the&nbsp;realtime&nbsp;runtime,&nbsp;preserving&nbsp;an&nbsp;active&nbsp;unit&nbsp;and&nbsp;model&nbsp;caches&nbsp;already&nbsp;submitted</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">&nbsp;to&nbsp;the&nbsp;stage.&nbsp;Open&nbsp;a&nbsp;new&nbsp;session&nbsp;for&nbsp;another&nbsp;recognition&nbsp;stream.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_91">91</td><td><span class="diff_sub">The&nbsp;20&nbsp;ms&nbsp;native&nbsp;unit&nbsp;is&nbsp;an&nbsp;input&nbsp;operation,&nbsp;not&nbsp;a&nbsp;model&nbsp;window&nbsp;or&nbsp;a&nbsp;first&nbsp;text&nbsp;latency&nbsp;gu</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">arantee.&nbsp;Deployment&nbsp;callers&nbsp;can&nbsp;configure&nbsp;native_unit_ms&nbsp;on&nbsp;create_realtime_deployment.&nbsp;Sh</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ort&nbsp;units&nbsp;complete&nbsp;without&nbsp;waiting&nbsp;for&nbsp;a&nbsp;future&nbsp;window;&nbsp;long&nbsp;appends&nbsp;drain&nbsp;all&nbsp;currently&nbsp;r</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">unnable&nbsp;windows.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_92">92</td><td><span class="diff_sub">Each&nbsp;ASR&nbsp;replica&nbsp;owns&nbsp;one&nbsp;engine&nbsp;and&nbsp;model&nbsp;thread.&nbsp;Different&nbsp;sessions&nbsp;share&nbsp;model&nbsp;batches&nbsp;</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">while&nbsp;retaining&nbsp;separate&nbsp;attention,&nbsp;convolution&nbsp;and&nbsp;RNN-T&nbsp;caches.&nbsp;H&nbsp;concurrent&nbsp;hook&nbsp;thread</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">s&nbsp;plus&nbsp;one&nbsp;inbox&nbsp;bridge&nbsp;thread&nbsp;feed&nbsp;that&nbsp;engine;&nbsp;if&nbsp;H&nbsp;is&nbsp;smaller&nbsp;than&nbsp;max_batch_size,&nbsp;the&nbsp;</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">public&nbsp;path&nbsp;cannot&nbsp;submit&nbsp;a&nbsp;full&nbsp;batch.&nbsp;Replicas&nbsp;do&nbsp;not&nbsp;share&nbsp;batches.&nbsp;Offline&nbsp;and&nbsp;streami</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ng&nbsp;work&nbsp;alternate&nbsp;at&nbsp;batch&nbsp;boundaries&nbsp;when&nbsp;both&nbsp;are&nbsp;ready;&nbsp;a&nbsp;long&nbsp;offline&nbsp;forward&nbsp;cannot&nbsp;b</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">e&nbsp;preempted.&nbsp;max_batch_wait_ms&nbsp;is&nbsp;a&nbsp;collection&nbsp;deadline,&nbsp;not&nbsp;an&nbsp;end-to-end&nbsp;latency&nbsp;bound.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_93">93</td><td><span class="diff_sub">Model&nbsp;task,&nbsp;PCM,&nbsp;cache&nbsp;reservation,&nbsp;token&nbsp;history&nbsp;and&nbsp;text&nbsp;budgets&nbsp;are&nbsp;bounded.&nbsp;Usage&nbsp;repo</span></td><td class="diff_next"></td><td class="diff_header"></td><td></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">rts&nbsp;actual&nbsp;persistent&nbsp;cache/history/PCM&nbsp;bytes;&nbsp;batch&nbsp;temporaries&nbsp;and&nbsp;shared&nbsp;weights&nbsp;are&nbsp;me</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">asured&nbsp;separately&nbsp;at&nbsp;process&nbsp;level.&nbsp;When&nbsp;an&nbsp;explicit&nbsp;internal-session&nbsp;token&nbsp;limit&nbsp;is&nbsp;reach</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ed,&nbsp;later&nbsp;PCM&nbsp;is&nbsp;validated&nbsp;and&nbsp;counted&nbsp;toward&nbsp;duration&nbsp;without&nbsp;further&nbsp;inference&nbsp;or&nbsp;buffer</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">ing.&nbsp;Budget&nbsp;errors&nbsp;after&nbsp;stage&nbsp;acceptance&nbsp;terminate&nbsp;the&nbsp;stream;&nbsp;they&nbsp;are&nbsp;not&nbsp;a&nbsp;promise&nbsp;tha</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">t&nbsp;retrying&nbsp;the&nbsp;same&nbsp;seq&nbsp;is&nbsp;safe.&nbsp;Public&nbsp;admission&nbsp;rejection&nbsp;follows&nbsp;the&nbsp;shared&nbsp;runtime’s&nbsp;s</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_sub">equence/retry&nbsp;contract.</span></td><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_94">94</td><td>Persistent&nbsp;encoder&nbsp;state&nbsp;pool</td><td class="diff_next"></td><td class="diff_header" id="to0_101">101</td><td>Persistent&nbsp;encoder&nbsp;state&nbsp;pool</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_95">95</td><td>Streaming&nbsp;preallocates&nbsp;a&nbsp;bounded&nbsp;pool&nbsp;for&nbsp;attention&nbsp;and&nbsp;convolution&nbsp;history.&nbsp;Each&nbsp;session&nbsp;</td><td class="diff_next"></td><td class="diff_header" id="to0_102">102</td><td>Streaming&nbsp;preallocates&nbsp;a&nbsp;bounded&nbsp;pool&nbsp;for&nbsp;attention&nbsp;and&nbsp;convolution&nbsp;history.&nbsp;Each&nbsp;session&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>leases&nbsp;one&nbsp;slot,&nbsp;and&nbsp;batches&nbsp;address&nbsp;state&nbsp;by&nbsp;slot&nbsp;ID,&nbsp;preserving&nbsp;stable&nbsp;device&nbsp;storage&nbsp;ac</td><td class="diff_next"></td><td class="diff_header">></td><td>leases&nbsp;one&nbsp;slot,&nbsp;and&nbsp;batches&nbsp;address&nbsp;state&nbsp;by&nbsp;slot&nbsp;ID,&nbsp;preserving&nbsp;stable&nbsp;device&nbsp;storage&nbsp;ac</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>ross&nbsp;audio&nbsp;windows.</td><td class="diff_next"></td><td class="diff_header">></td><td>ross&nbsp;audio&nbsp;windows.</td></tr>
-        </tbody>        
-        <tbody>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_98">98</td><td>At&nbsp;startup,&nbsp;the&nbsp;accelerator&nbsp;captures&nbsp;every&nbsp;exact&nbsp;subsequent-window&nbsp;batch&nbsp;size&nbsp;from&nbsp;min(enc</td><td class="diff_next"></td><td class="diff_header" id="to0_105">105</td><td>At&nbsp;startup,&nbsp;the&nbsp;accelerator&nbsp;captures&nbsp;every&nbsp;exact&nbsp;subsequent-window&nbsp;batch&nbsp;size&nbsp;from&nbsp;min(enc</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>oder_graph_max_batch_size,&nbsp;max_batch_size,&nbsp;pool_capacity)&nbsp;down&nbsp;to&nbsp;1,&nbsp;largest&nbsp;first,&nbsp;in&nbsp;one</td><td class="diff_next"></td><td class="diff_header">></td><td>oder_graph_max_batch_size,&nbsp;max_batch_size,&nbsp;pool_capacity)&nbsp;down&nbsp;to&nbsp;1,&nbsp;largest&nbsp;first,&nbsp;in&nbsp;one</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>&nbsp;shared&nbsp;graph&nbsp;memory&nbsp;pool.&nbsp;The&nbsp;defaults&nbsp;capture&nbsp;B8&nbsp;through&nbsp;B1.&nbsp;First&nbsp;windows&nbsp;and&nbsp;uncovered</td><td class="diff_next"></td><td class="diff_header">></td><td>&nbsp;shared&nbsp;graph&nbsp;memory&nbsp;pool.&nbsp;The&nbsp;defaults&nbsp;capture&nbsp;B8&nbsp;through&nbsp;B1.&nbsp;First&nbsp;windows&nbsp;and&nbsp;uncovered</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>&nbsp;shapes&nbsp;use&nbsp;the&nbsp;pooled&nbsp;eager&nbsp;encoder.&nbsp;Capture&nbsp;failures&nbsp;fail&nbsp;startup;&nbsp;set&nbsp;enable_encoder_cu</td><td class="diff_next"></td><td class="diff_header">></td><td>&nbsp;shapes&nbsp;use&nbsp;the&nbsp;pooled&nbsp;eager&nbsp;encoder.&nbsp;Capture&nbsp;failures&nbsp;fail&nbsp;startup;&nbsp;set&nbsp;enable_encoder_cu</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>da_graph=false&nbsp;to&nbsp;run&nbsp;entirely&nbsp;eager.&nbsp;CUDA&nbsp;and&nbsp;Intel&nbsp;XPU&nbsp;both&nbsp;capture.&nbsp;Every&nbsp;other&nbsp;device&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td>da_graph=false&nbsp;to&nbsp;run&nbsp;entirely&nbsp;eager.&nbsp;CUDA&nbsp;and&nbsp;Intel&nbsp;XPU&nbsp;both&nbsp;capture.&nbsp;Every&nbsp;other&nbsp;device&nbsp;</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>logs&nbsp;once&nbsp;and&nbsp;runs&nbsp;entirely&nbsp;eager,&nbsp;including&nbsp;the&nbsp;accelerators&nbsp;whose&nbsp;platforms&nbsp;do&nbsp;record&nbsp;gr</td><td class="diff_next"></td><td class="diff_header">></td><td>logs&nbsp;once&nbsp;and&nbsp;runs&nbsp;entirely&nbsp;eager,&nbsp;including&nbsp;the&nbsp;accelerators&nbsp;whose&nbsp;platforms&nbsp;do&nbsp;record&nbsp;gr</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>aphs,&nbsp;until&nbsp;their&nbsp;capture&nbsp;is&nbsp;measured.</td><td class="diff_next"></td><td class="diff_header">></td><td>aphs,&nbsp;until&nbsp;their&nbsp;capture&nbsp;is&nbsp;measured.</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_99">99</td><td>Graphs&nbsp;update&nbsp;persistent&nbsp;attention,&nbsp;convolution&nbsp;and&nbsp;frame-count&nbsp;state&nbsp;by&nbsp;slot&nbsp;ID.&nbsp;History&nbsp;</td><td class="diff_next"></td><td class="diff_header" id="to0_106">106</td><td>Graphs&nbsp;update&nbsp;persistent&nbsp;attention,&nbsp;convolution&nbsp;and&nbsp;frame-count&nbsp;state&nbsp;by&nbsp;slot&nbsp;ID.&nbsp;History&nbsp;</td></tr>
-            <tr><td class="diff_next" id="difflib_chg_to0__4"></td><td class="diff_header">></td><td>length&nbsp;therefore&nbsp;needs&nbsp;no&nbsp;additional&nbsp;buckets&nbsp;or&nbsp;Python&nbsp;cache&nbsp;packing.&nbsp;Graph&nbsp;workspaces&nbsp;and</td><td class="diff_next"></td><td class="diff_header">></td><td>length&nbsp;therefore&nbsp;needs&nbsp;no&nbsp;additional&nbsp;buckets&nbsp;or&nbsp;Python&nbsp;cache&nbsp;packing.&nbsp;Graph&nbsp;workspaces&nbsp;and</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td>&nbsp;static&nbsp;inputs&nbsp;and&nbsp;outputs&nbsp;are&nbsp;outside&nbsp;max_state_bytes.</td><td class="diff_next"></td><td class="diff_header">></td><td>&nbsp;static&nbsp;inputs&nbsp;and&nbsp;outputs&nbsp;are&nbsp;outside&nbsp;max_state_bytes.</td></tr>
-            <tr><td class="diff_next"><a href="#difflib_chg_to0__top">t</a></td><td class="diff_header"></td><td></td><td class="diff_next"><a href="#difflib_chg_to0__top">t</a></td><td class="diff_header" id="to0_107">107</td><td><span class="diff_add">Known&nbsp;Limitations</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_108">108</td><td><span class="diff_add">Nemotron&nbsp;supports&nbsp;transcription&nbsp;only;&nbsp;/v1/audio/translations&nbsp;returns&nbsp;HTTP&nbsp;400.&nbsp;See&nbsp;Audio&nbsp;T</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">ranslations.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_109">109</td><td><span class="diff_add">Decoding&nbsp;is&nbsp;greedy&nbsp;RNN-T.&nbsp;Non-zero&nbsp;temperature&nbsp;values&nbsp;and&nbsp;non-empty&nbsp;prompt&nbsp;values&nbsp;are&nbsp;reje</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">cted.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_110">110</td><td><span class="diff_add">Segment&nbsp;timestamps,&nbsp;SRT/VTT&nbsp;output,&nbsp;and&nbsp;speaker&nbsp;diarization&nbsp;are&nbsp;not&nbsp;supported.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_111">111</td><td><span class="diff_add">The&nbsp;native&nbsp;session&nbsp;has&nbsp;no&nbsp;intent=transcription,&nbsp;VAD,&nbsp;manual&nbsp;commit,&nbsp;conversation&nbsp;generatio</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">n,&nbsp;language,&nbsp;or&nbsp;max_new_tokens;&nbsp;instructions&nbsp;are&nbsp;rejected.</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header" id="from0_100">100</td><td><span class="diff_sub">Setting&nbsp;</span>stream=true&nbsp;on&nbsp;/v1/audio/transcriptions&nbsp;streams&nbsp;<span class="diff_sub">the&nbsp;response&nbsp;to&nbsp;</span>a&nbsp;complete&nbsp;upload<span class="diff_chg">e</span></td><td class="diff_next"></td><td class="diff_header" id="to0_112">112</td><td>stream=true&nbsp;on&nbsp;/v1/audio/transcriptions&nbsp;streams&nbsp;a&nbsp;complete&nbsp;upload<span class="diff_chg">&nbsp;an</span>d&nbsp;does&nbsp;not&nbsp;select&nbsp;nati</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_chg"></span>d<span class="diff_sub">&nbsp;file.&nbsp;It</span>&nbsp;does&nbsp;not&nbsp;select&nbsp;native&nbsp;PCM&nbsp;input.</td><td class="diff_next"></td><td class="diff_header">></td><td>ve&nbsp;PCM&nbsp;input.</td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td></td><td class="diff_next"></td><td class="diff_header" id="to0_113">113</td><td><span class="diff_add">Streaming&nbsp;encoder&nbsp;graphs&nbsp;are&nbsp;captured&nbsp;on&nbsp;CUDA&nbsp;and&nbsp;Intel&nbsp;XPU&nbsp;only;&nbsp;other&nbsp;devices&nbsp;run&nbsp;the&nbsp;en</span></td></tr>
-            <tr><td class="diff_next"></td><td class="diff_header"></td><td>&nbsp;</td><td class="diff_next"></td><td class="diff_header">></td><td><span class="diff_add">coder&nbsp;eager.</span></td></tr>
-        </tbody>
-    </table></body></html>
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diff: cookbook/nemotron3_5_asr.html</title><style>
+:root { --bg: #fbfbf9; --fg: #1d2126; --muted: #5f6872; --line: #d9dcd6; --panel: #fff; --accent: #2b6f8f; --code-bg: #f1f3ef;
+  --add-bg: #e3f5e6; --add-line: #2f9e4f; --del-bg: #fbe7e6; --del-line: #d1434b; --chg-bg: #fdf3d2; --chg-line: #d19a12; --mov-bg: #e6eefb; --mov-line: #3b6fd1; }
+@media (prefers-color-scheme: dark) { :root { --bg: #15181c; --fg: #e4e7ea; --muted: #99a3ad; --line: #2e343b; --panel: #1b1f24; --accent: #7cbbd9; --code-bg: #20252b;
+  --add-bg: #173424; --add-line: #4fc26f; --del-bg: #3a1c1e; --del-line: #f07178; --chg-bg: #3a3014; --chg-line: #e3b341; --mov-bg: #1a2740; --mov-line: #6c9ef0; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 16px 16px; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 10px 0 8px; border-bottom: 1px solid var(--line); }
+.toolbar h1 { font-size: 1rem; margin: 0; font-weight: 600; word-break: break-all; }
+.toolbar .links { font-size: 0.85rem; color: var(--muted); }
+.toolbar a { color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-variant-numeric: tabular-nums; }
+.chip i { width: 10px; height: 10px; border-radius: 2px; border-left: 3px solid var(--l); background: var(--b); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; font-size: 0.82rem; }
+button { font: inherit; font-size: 0.82rem; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.counter { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.pane { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; }
+.pane-head { padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+.pane-head strong { color: var(--fg); }
+.pane-body { height: calc(100vh - var(--top, 160px) - 16px); min-height: 240px; overflow: auto; padding: 4px 18px 40px; }
+.empty { color: var(--muted); font-style: italic; padding: 24px 0; }
+@media (max-width: 900px) { .panes { grid-template-columns: 1fr; } .pane-body { height: auto; max-height: 70vh; } .controls { margin-left: 0; } }
+.article { max-width: 72ch; }
+.article h1 { font-size: 1.6rem; margin: 0.9em 0 0.4em; }
+.article h2 { font-size: 1.25rem; margin: 1.6em 0 0.5em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+.article h3 { font-size: 1.05rem; margin: 1.3em 0 0.4em; }
+.article p { margin: 0.55em 0; }
+.article a { color: var(--accent); }
+.article ul, .article ol { padding-left: 1.3em; }
+.article li > p { margin: 0.15em 0; }
+.article code { font-family: ui-monospace, Consolas, monospace; font-size: 0.86em; background: var(--code-bg); padding: 0.08em 0.3em; border-radius: 4px; }
+.article pre { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; line-height: 1.5; background: var(--code-bg); padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin: 0.6em 0; }
+.article pre code, .article pre span { background: none; padding: 0; font-size: inherit; }
+.article table { border-collapse: collapse; width: 100%; font-size: 0.86rem; margin: 0.6em 0; }
+.article th, .article td { border: 1px solid var(--line); padding: 0.3rem 0.5rem; vertical-align: top; text-align: left; }
+.article th { background: var(--code-bg); }
+.article td p, .article th p { margin: 0; }
+.article img { max-width: 100%; }
+.mk { --mk-bg: transparent; --mk-line: transparent; position: relative; background: var(--mk-bg); box-shadow: inset 4px 0 0 var(--mk-line); padding-left: 10px; margin-left: -14px; border-radius: 3px; }
+.mk-add { --mk-bg: var(--add-bg); --mk-line: var(--add-line); } .mk-del { --mk-bg: var(--del-bg); --mk-line: var(--del-line); }
+.mk-chg { --mk-bg: var(--chg-bg); --mk-line: var(--chg-line); } .mk-mov { --mk-bg: var(--mov-bg); --mk-line: var(--mov-line); }
+p.mk, h1.mk, h2.mk, h3.mk, h4.mk, dd.mk, dt.mk { padding-top: 3px; padding-bottom: 3px; padding-right: 3.6em; }
+.mk::after { content: ""; position: absolute; top: 3px; right: 6px; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mk-line); }
+.mk-add::after { content: "added"; } .mk-del::after { content: "removed"; } .mk-chg::after { content: "changed"; } .mk-mov::after { content: "moved"; }
+pre.mk { padding-left: 12px; margin-left: -14px; padding-right: 12px; }
+tr.mk { background: none; box-shadow: none; padding: 0; margin: 0; } tr.mk::after { content: none; }
+tr.mk td, tr.mk th { background: var(--mk-bg); } tr.mk td:first-child, tr.mk th:first-child { box-shadow: inset 4px 0 0 var(--mk-line); }
+.mk.focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mk[data-partner] { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#664d03;border-bottom:1px solid #ffe69c;padding:6px 12px;font:14px system-ui,sans-serif;text-align:center">Unreviewed preview of pull request #3 at commit b543ba82f89e. Nothing here is an approval.</div><div class="toolbar"><div><h1>cookbook/nemotron3_5_asr.html</h1><p class="links"><a href="../../index.html">All changed pages</a> &middot; <a href="../../../cookbook/nemotron3_5_asr.html">Open the rendered page</a> &middot; left is the base build, right is this pull request; blocks are compared section by section</p></div><div class="legend"><span class="chip" style="--b:var(--add-bg);--l:var(--add-line)"><i></i>25 added</span><span class="chip" style="--b:var(--del-bg);--l:var(--del-line)"><i></i>6 removed</span><span class="chip" style="--b:var(--chg-bg);--l:var(--chg-line)"><i></i>8 changed</span><span class="chip" style="--b:var(--mov-bg);--l:var(--mov-line)"><i></i>22 moved unchanged</span></div><div class="controls"><button type="button" id="prev">&#8593; Prev</button><span class="counter" id="counter">0 / 0</span><button type="button" id="next">Next &#8595;</button><label><input type="checkbox" id="sync" checked> Sync scroll</label></div></div><div class="panes"><section class="pane"><div class="pane-head"><strong>Base</strong> &middot; removed and changed blocks marked</div><div class="pane-body" id="left"><div class="article"><section class="tex2jax_ignore mathjax_ignore" id="b-nemotron-3-5-asr">
+<span id="b-nemotron-35-asr"></span><h1 data-eq="1">Nemotron 3.5 ASR</h1>
+<p class="mk mk-chg" data-mk="b-130"><a class="reference external" href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b">Nemotron 3.5 ASR Streaming 0.6B</a>
+is a multilingual speech-recognition model with a FastConformer encoder and
+an RNN-T decoder. SGLang-Omni supports complete-file transcription through
+<code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code> and native cache-aware PCM streaming through the shared
+WebSocket session API.</p>
+<section id="b-prerequisites">
+<h2 data-eq="2">Prerequisites</h2>
+<p class="mk mk-chg" data-mk="b-654">Follow <a class="reference internal" href="../../../get_started/installation.html"><span class="std std-doc">Installation</span></a>, then run the examples
+from the repository root. Use the repository’s pinned Transformers version;
+the Nemotron compatibility implementation is included.</p>
+<p data-eq="3">For Intel GPUs, follow the <a class="reference internal" href="../../../other_platforms/installation_xpu.html#nemotron-3-5-asr-speech-to-text-single-xpu"><span class="std std-ref">Nemotron 3.5 ASR XPU recipe</span></a>.</p>
+</section>
+<section id="b-server-configuration">
+<h2 data-eq="4">Server Configuration</h2>
+<p data-eq="5">The default pipeline runs one ASR stage on one GPU in <code class="docutils literal notranslate"><span class="pre">float32</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre data-eq="6"><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>nvidia/nemotron-3.5-asr-streaming-0.6b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p class="mk mk-mov" data-mk="b-1805">Tune the ASR stage with <code class="docutils literal notranslate"><span class="pre">--asr.factory.*</span></code> flags:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="mk mk-mov row-odd" data-mk="b-2008"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="mk mk-mov row-even" data-mk="b-2165"><td><p><code class="docutils literal notranslate"><span class="pre">dtype</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p></td>
+<td><p>Model dtype</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="b-2416"><td><p><code class="docutils literal notranslate"><span class="pre">num_lookahead_tokens</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>Encoder right context; the checkpoint supports <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">6</span></code>, and <code class="docutils literal notranslate"><span class="pre">13</span></code></p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="b-3026"><td><p><code class="docutils literal notranslate"><span class="pre">max_batch_size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Maximum number of requests in a scheduler batch</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="b-3316"><td><p><code class="docutils literal notranslate"><span class="pre">max_batch_wait_ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
+<td><p>Maximum wait to form a batch, in milliseconds</p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="b-3608"><td><p><code class="docutils literal notranslate"><span class="pre">enable_encoder_cuda_graph</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Capture steady-state streaming encoder batches at startup</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="b-3922"><td><p><code class="docutils literal notranslate"><span class="pre">encoder_graph_max_batch_size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Maximum captured batch size, capped by <code class="docutils literal notranslate"><span class="pre">max_batch_size</span></code> and pool capacity</p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="b-4325"><td><p><code class="docutils literal notranslate"><span class="pre">session_max_concurrency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max(4,</span> <span class="pre">max_batch_size)</span></code></p></td>
+<td><p>Concurrent hooks/ordinary requests per ASR replica</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="b-4673"><td><p><code class="docutils literal notranslate"><span class="pre">max_open_sessions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+<td><p>Open streams per ASR replica</p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="b-4947"><td><p><code class="docutils literal notranslate"><span class="pre">max_state_bytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">GiB</span></code></p></td>
+<td><p>Total reserved session state budget, excluding shared model weights</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="b-5287"><td><p><code class="docutils literal notranslate"><span class="pre">max_pcm_bytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">MiB</span></code></p></td>
+<td><p>Buffered PCM per session; consumed audio is discarded except overlap</p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="b-5625"><td><p><code class="docutils literal notranslate"><span class="pre">max_history_tokens</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16384</span></code></p></td>
+<td><p>Bounded token/duration history; excess fails the session</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="b-5932"><td><p><code class="docutils literal notranslate"><span class="pre">max_text_bytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">MiB</span></code></p></td>
+<td><p>Combined raw/clean transcript limit</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="mk mk-mov" data-mk="b-6263">For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre class="mk mk-mov" data-mk="b-6346"><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>nvidia/nemotron-3.5-asr-streaming-0.6b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.factory.num_lookahead_tokens<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.factory.max_batch_size<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.factory.max_batch_wait_ms<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p data-eq="7">Within each scheduler batch, complete-file requests with the same
+<code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code> value share one model <code class="docutils literal notranslate"><span class="pre">generate()</span></code> call. Different token limits
+are processed in separate batches to preserve each request’s output limit.</p>
+</section>
+<section id="b-transcribe-audio">
+<h2 data-eq="8">Transcribe Audio</h2>
+<p data-eq="9">Upload a complete audio file; the server converts it to mono 16 kHz audio:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre data-eq="10"><span></span>curl<span class="w"> </span>http://localhost:8000/v1/audio/transcriptions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="nv">model</span><span class="o">=</span>nvidia/nemotron-3.5-asr-streaming-0.6b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="nv">file</span><span class="o">=</span>@tests/data/query_to_cars.wav<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="nv">language</span><span class="o">=</span>auto<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="nv">response_format</span><span class="o">=</span>verbose_json
+</pre></div>
+</div>
+<p class="mk mk-chg" data-mk="b-8577">Use <code class="docutils literal notranslate"><span class="pre">response_format=text</span></code> for the transcript alone, or <code class="docutils literal notranslate"><span class="pre">json</span></code> for a JSON
+response. <code class="docutils literal notranslate"><span class="pre">verbose_json</span></code> also includes duration and language information.
+Locale tags are removed from the transcript. With <code class="docutils literal notranslate"><span class="pre">language=auto</span></code>, the
+response reports a language when the model emits one unambiguous locale tag.</p>
+</section>
+<section id="b-request-parameters">
+<h2 data-eq="11">Request Parameters</h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd" data-eq="12"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="mk mk-del row-even" data-mk="b-9479"><td><p><code class="docutils literal notranslate"><span class="pre">file</span></code></p></td>
+<td><p>required</p></td>
+<td><p>Audio file uploaded as multipart form data</p></td>
+</tr>
+<tr class="mk mk-del row-odd" data-mk="b-9686"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>server default</p></td>
+<td><p>Model identifier</p></td>
+</tr>
+<tr class="row-even" data-eq="13"><td><p><code class="docutils literal notranslate"><span class="pre">language</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p>Checkpoint-defined locale or language code, matched case-insensitively; <code class="docutils literal notranslate"><span class="pre">auto</span></code> enables language detection</p></td>
+</tr>
+<tr class="row-odd" data-eq="14"><td><p><code class="docutils literal notranslate"><span class="pre">response_format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">json</span></code>, <code class="docutils literal notranslate"><span class="pre">verbose_json</span></code>, or <code class="docutils literal notranslate"><span class="pre">text</span></code>; streaming responses accept only <code class="docutils literal notranslate"><span class="pre">json</span></code> or <code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+</tr>
+<tr class="row-even" data-eq="15"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Greedy RNN-T decoding only; non-zero values are rejected</p></td>
+</tr>
+<tr class="row-odd" data-eq="16"><td><p><code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code></p></td>
+<td><p>model default</p></td>
+<td><p>Optional positive output-token limit</p></td>
+</tr>
+<tr class="row-even" data-eq="17"><td><p><code class="docutils literal notranslate"><span class="pre">prompt</span></code></p></td>
+<td><p>unset</p></td>
+<td><p>Text prompts are unsupported; non-empty values are rejected</p></td>
+</tr>
+<tr class="mk mk-del row-odd" data-mk="b-11719"><td><p><code class="docutils literal notranslate"><span class="pre">stream</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Stream the HTTP response after a complete file upload; see below</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="mk mk-chg" data-mk="b-12046">Supported language values come from the checkpoint’s prompt dictionary.
+Unsupported values fail before model inference. Nemotron supports transcription
+only; <code class="docutils literal notranslate"><span class="pre">/v1/audio/translations</span></code> returns HTTP 400. Segment timestamps, SRT/VTT
+output, and speaker diarization are not supported.</p>
+</section>
+<section id="b-native-streaming">
+<h2 data-eq="18">Native Streaming</h2>
+<p class="mk mk-chg" data-mk="b-12475">Enable realtime on the server with <code class="docutils literal notranslate"><span class="pre">--enable-realtime</span></code>, then connect to
+<code class="docutils literal notranslate"><span class="pre">/v1/realtime?model=nvidia/nemotron-3.5-asr-streaming-0.6b</span></code>.
+This uses the shared native path (default <code class="docutils literal notranslate"><span class="pre">intent=conversation</span></code>) for ASR text.
+It does not add support for <code class="docutils literal notranslate"><span class="pre">intent=transcription</span></code>, VAD, manual commit, or
+conversation generation.</p>
+<p class="mk mk-chg" data-mk="b-13086">The public configuration accepts 16 kHz mono PCM16 and text output. Language
+is auto and decoding uses the model default; the shared schema has no language
+or max_new_tokens fields. Instructions are unsupported. Ordinary file
+transcription parameters above are unchanged.</p>
+<p data-eq="19">Run this example with a mono 16 kHz PCM16 WAV file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre data-eq="20"><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">wave</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">websockets</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">transcribe</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">wave</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">audio</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="p">(</span><span class="n">audio</span><span class="o">.</span><span class="n">getnchannels</span><span class="p">(),</span> <span class="n">audio</span><span class="o">.</span><span class="n">getsampwidth</span><span class="p">(),</span> <span class="n">audio</span><span class="o">.</span><span class="n">getframerate</span><span class="p">())</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">16000</span><span class="p">)</span>
+        <span class="n">pcm</span> <span class="o">=</span> <span class="n">audio</span><span class="o">.</span><span class="n">readframes</span><span class="p">(</span><span class="n">audio</span><span class="o">.</span><span class="n">getnframes</span><span class="p">())</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="s2">"ws://localhost:8000/v1/realtime?model=nvidia/nemotron-3.5-asr-streaming-0.6b"</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">websockets</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">url</span><span class="p">)</span> <span class="k">as</span> <span class="n">websocket</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">recv</span><span class="p">())[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"session.created"</span>
+        <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+            <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"configure"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"session.update"</span><span class="p">,</span>
+            <span class="s2">"session"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"output_modalities"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"text"</span><span class="p">]},</span>
+        <span class="p">}))</span>
+        <span class="k">assert</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">recv</span><span class="p">())[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"session.updated"</span>
+
+        <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">receive</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">event</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">recv</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"error"</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"response.output_text.delta"</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="p">[</span><span class="s2">"delta"</span><span class="p">],</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"response.output_text.done"</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Final:"</span><span class="p">,</span> <span class="n">event</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+                <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"sglang.input_audio.drained"</span><span class="p">:</span>
+                    <span class="k">return</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+        <span class="n">reader</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">receive</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">sequence</span><span class="p">,</span> <span class="n">offset</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pcm</span><span class="p">),</span> <span class="mi">640</span><span class="p">)):</span>
+            <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+                <span class="s2">"event_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"audio-</span><span class="si">{</span><span class="n">sequence</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"input_audio_buffer.append"</span><span class="p">,</span>
+                <span class="s2">"audio"</span><span class="p">:</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">pcm</span><span class="p">[</span><span class="n">offset</span><span class="p">:</span><span class="n">offset</span> <span class="o">+</span> <span class="mi">640</span><span class="p">])</span><span class="o">.</span><span class="n">decode</span><span class="p">(),</span>
+                <span class="s2">"sglang"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"seq"</span><span class="p">:</span> <span class="n">sequence</span><span class="p">},</span>
+            <span class="p">}))</span>
+            <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.02</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+            <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"sglang.input_audio.end"</span><span class="p">,</span>
+        <span class="p">}))</span>
+        <span class="k">await</span> <span class="n">reader</span>
+        <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+            <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"close"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"session.close"</span><span class="p">,</span>
+        <span class="p">}))</span>
+        <span class="k">while</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">recv</span><span class="p">())[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"session.closed"</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">transcribe</span><span class="p">(</span><span class="s2">"tests/data/query_to_draw.wav"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="mk mk-chg" data-mk="b-24268">One session is one recognition stream. EOS flushes a residual window and
+emits exactly one final, including an empty final for an empty stream.
+Audio after EOS is rejected. Close/disconnect cancels and releases state;
+it does not flush. Clear only discards PCM still pending in the realtime
+runtime, preserving an active unit and model caches already submitted to
+the stage. Open a new session for another recognition stream.</p>
+<p class="mk mk-chg" data-mk="b-24701">The 20 ms native unit is an input operation, not a model window or a first
+text latency guarantee. Deployment callers can configure native_unit_ms
+on create_realtime_deployment. Short units complete without waiting for a
+future window; long appends drain all currently runnable windows.</p>
+<p class="mk mk-del" data-mk="b-24995">Each ASR replica owns one engine and model thread. Different sessions share
+model batches while retaining separate attention, convolution and RNN-T
+caches. H concurrent hook threads plus one inbox bridge thread feed that
+engine; if H is smaller than max_batch_size, the public path cannot submit a
+full batch. Replicas do not share batches. Offline and streaming work
+alternate at batch boundaries when both are ready; a long offline forward
+cannot be preempted. max_batch_wait_ms is a collection deadline, not an
+end-to-end latency bound.</p>
+<p class="mk mk-del" data-mk="b-25542">Model task, PCM, cache reservation, token history and text budgets are
+bounded. Usage reports actual persistent cache/history/PCM bytes; batch
+temporaries and shared weights are measured separately at process level.
+When an explicit internal-session token limit is reached, later PCM is
+validated and counted toward duration without further inference or buffering.
+Budget errors after stage acceptance terminate the stream; they are not a
+promise that retrying the same seq is safe. Public admission rejection follows
+the shared runtime’s sequence/retry contract.</p>
+<section id="b-persistent-encoder-state-pool">
+<h3 class="mk mk-mov" data-mk="b-26158">Persistent encoder state pool</h3>
+<p class="mk mk-mov" data-mk="b-26197">Streaming preallocates a bounded pool for attention and convolution history.
+Each session leases one slot, and batches address state by slot ID, preserving
+stable device storage across audio windows.</p>
+<p class="mk mk-mov" data-mk="b-26404">Capacity is limited by <code class="docutils literal notranslate"><span class="pre">max_open_sessions</span></code> and <code class="docutils literal notranslate"><span class="pre">max_state_bytes</span></code>; a budget too
+small for one slot fails at startup. Completion, cancellation, failure and
+shutdown release slots, which are cleared before reuse. The pool is the sole
+streaming encoder state representation. Offline transcription is unchanged.</p>
+</section>
+<section id="b-streaming-encoder-cuda-graphs">
+<h3 class="mk mk-mov" data-mk="b-26920">Streaming encoder CUDA graphs</h3>
+<p class="mk mk-mov" data-mk="b-26959">At startup, the accelerator captures every exact subsequent-window batch size from
+<code class="docutils literal notranslate"><span class="pre">min(encoder_graph_max_batch_size,</span> <span class="pre">max_batch_size,</span> <span class="pre">pool_capacity)</span></code> down to 1,
+largest first, in one shared graph memory pool. The defaults capture B8 through
+B1. First windows and uncovered shapes use the pooled eager encoder. Capture
+failures fail startup; set <code class="docutils literal notranslate"><span class="pre">enable_encoder_cuda_graph=false</span></code> to run entirely eager.
+CUDA and Intel XPU both capture. Every other device logs once and runs entirely
+eager, including the accelerators whose platforms do record graphs, until their
+capture is measured.</p>
+<p class="mk mk-mov" data-mk="b-27745">Graphs update persistent attention, convolution and frame-count state by slot ID.
+History length therefore needs no additional buckets or Python cache packing.
+Graph workspaces and static inputs and outputs are outside <code class="docutils literal notranslate"><span class="pre">max_state_bytes</span></code>.</p>
+<p class="mk mk-del" data-mk="b-28063">Setting stream=true on /v1/audio/transcriptions streams the response to a
+complete uploaded file. It does not select native PCM input.</p>
+</section>
+</section>
+</section></div></div></section><section class="pane"><div class="pane-head"><strong>This pull request</strong> &middot; added, changed and moved blocks marked</div><div class="pane-body" id="right"><div class="article"><section class="tex2jax_ignore mathjax_ignore" id="h-nemotron-3-5-asr">
+<span id="h-nemotron-35-asr"></span><h1 data-eq="1">Nemotron 3.5 ASR</h1>
+<p class="mk mk-chg" data-mk="h-130"><a class="reference external" href="https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b">Nemotron 3.5 ASR Streaming 0.6B</a>
+is a multilingual speech-recognition model with a FastConformer encoder and
+an RNN-T decoder. SGLang-Omni transcribes complete files through the
+OpenAI-compatible <code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code> endpoint and transcribes live PCM
+through the native, cache-aware <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> WebSocket session. Shared request fields,
+response formats, SSE streaming, and the Python client are covered in
+<a class="reference internal" href="../../../basic_usage/asr.html"><span class="std std-doc">ASR Model Usage</span></a>. This page keeps the Nemotron launch
+recipe, its native streaming path, its tuning options, and its limits.</p>
+<section id="h-prerequisites">
+<h2 data-eq="2">Prerequisites</h2>
+<p class="mk mk-chg" data-mk="h-1075">Install <code class="docutils literal notranslate"><span class="pre">sglang-omni</span></code> by following <a class="reference internal" href="../../../get_started/installation.html"><span class="std std-doc">Installation</span></a>,
+then run the examples from the repository root. Use the repository’s pinned
+Transformers version; the Nemotron compatibility implementation is included.</p>
+<p data-eq="3">For Intel GPUs, follow the <a class="reference internal" href="../../../other_platforms/installation_xpu.html#nemotron-3-5-asr-speech-to-text-single-xpu"><span class="std std-ref">Nemotron 3.5 ASR XPU recipe</span></a>.</p>
+</section>
+<section id="h-server-configuration">
+<h2 data-eq="4">Server Configuration</h2>
+<p data-eq="5">The default pipeline runs one ASR stage on one GPU in <code class="docutils literal notranslate"><span class="pre">float32</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre data-eq="6"><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>nvidia/nemotron-3.5-asr-streaming-0.6b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p class="mk mk-add" data-mk="h-2327">Add <code class="docutils literal notranslate"><span class="pre">--enable-realtime</span></code> when the server should also accept live audio; see
+<a class="reference internal" href="#h-native-streaming"><span class="std std-ref">Native Streaming</span></a>. Startup captures the streaming encoder
+CUDA graphs, so wait in another terminal until <code class="docutils literal notranslate"><span class="pre">/health</span></code> returns HTTP 200:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre class="mk mk-add" data-mk="h-2842"><span></span>curl<span class="w"> </span>-i<span class="w"> </span>http://localhost:8000/health
+</pre></div>
+</div>
+<p class="mk mk-add" data-mk="h-2963">The stage options, from the encoder right context to the session budgets, are
+listed under <a class="reference internal" href="#h-tuning"><span class="std std-ref">Tuning</span></a>; the defaults serve one GPU as they are.</p>
+<p data-eq="7">Within each scheduler batch, complete-file requests with the same
+<code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code> value share one model <code class="docutils literal notranslate"><span class="pre">generate()</span></code> call. Different token limits
+are processed in separate batches to preserve each request’s output limit.</p>
+</section>
+<section id="h-transcribe-audio">
+<h2 data-eq="8">Transcribe Audio</h2>
+<p data-eq="9">Upload a complete audio file; the server converts it to mono 16 kHz audio:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre data-eq="10"><span></span>curl<span class="w"> </span>http://localhost:8000/v1/audio/transcriptions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="nv">model</span><span class="o">=</span>nvidia/nemotron-3.5-asr-streaming-0.6b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="nv">file</span><span class="o">=</span>@tests/data/query_to_cars.wav<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="nv">language</span><span class="o">=</span>auto<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="nv">response_format</span><span class="o">=</span>verbose_json
+</pre></div>
+</div>
+<p class="mk mk-chg" data-mk="h-4603"><code class="docutils literal notranslate"><span class="pre">verbose_json</span></code> adds the duration and language information to the transcript;
+<code class="docutils literal notranslate"><span class="pre">text</span></code> returns the transcript alone, and <code class="docutils literal notranslate"><span class="pre">json</span></code> returns it as a JSON response.
+Locale tags are removed from the transcript. With <code class="docutils literal notranslate"><span class="pre">language=auto</span></code>, the
+response reports a language when the model emits one unambiguous locale tag.</p>
+<p class="mk mk-add" data-mk="h-5206">The Python client and the SSE delta stream follow the same shape as every other
+ASR pipeline; see <a class="reference internal" href="../../../basic_usage/asr.html#use-python"><span class="std std-ref">ASR Model Usage</span></a>. Setting
+<code class="docutils literal notranslate"><span class="pre">stream=true</span></code> streams the response to a complete uploaded file and accepts only
+the <code class="docutils literal notranslate"><span class="pre">json</span></code> and <code class="docutils literal notranslate"><span class="pre">text</span></code> formats. It does not select native PCM input; for live
+audio, use <a class="reference internal" href="#h-native-streaming"><span class="std std-ref">Native Streaming</span></a>.</p>
+</section>
+<section id="h-request-parameters">
+<h2 data-eq="11">Request Parameters</h2>
+<p class="mk mk-add" data-mk="h-6015">The table lists only Nemotron-specific behavior. For the shared fields <code class="docutils literal notranslate"><span class="pre">file</span></code>,
+<code class="docutils literal notranslate"><span class="pre">model</span></code>, and <code class="docutils literal notranslate"><span class="pre">stream</span></code>, see
+<a class="reference internal" href="../../../basic_usage/asr.html#request-parameters"><span class="std std-ref">ASR Model Usage</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd" data-eq="12"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even" data-eq="13"><td><p><code class="docutils literal notranslate"><span class="pre">language</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p>Checkpoint-defined locale or language code, matched case-insensitively; <code class="docutils literal notranslate"><span class="pre">auto</span></code> enables language detection</p></td>
+</tr>
+<tr class="row-odd" data-eq="14"><td><p><code class="docutils literal notranslate"><span class="pre">response_format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">json</span></code>, <code class="docutils literal notranslate"><span class="pre">verbose_json</span></code>, or <code class="docutils literal notranslate"><span class="pre">text</span></code>; streaming responses accept only <code class="docutils literal notranslate"><span class="pre">json</span></code> or <code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+</tr>
+<tr class="row-even" data-eq="15"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Greedy RNN-T decoding only; non-zero values are rejected</p></td>
+</tr>
+<tr class="row-odd" data-eq="16"><td><p><code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code></p></td>
+<td><p>model default</p></td>
+<td><p>Optional positive output-token limit</p></td>
+</tr>
+<tr class="row-even" data-eq="17"><td><p><code class="docutils literal notranslate"><span class="pre">prompt</span></code></p></td>
+<td><p>unset</p></td>
+<td><p>Text prompts are unsupported; non-empty values are rejected</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="mk mk-chg" data-mk="h-8586">Supported language values come from the checkpoint’s prompt dictionary, and
+unsupported values fail before model inference.</p>
+</section>
+<section id="h-native-streaming">
+<h2 data-eq="18">Native Streaming</h2>
+<p class="mk mk-chg" data-mk="h-8786">Start the server with <code class="docutils literal notranslate"><span class="pre">--enable-realtime</span></code>, then connect to
+<code class="docutils literal notranslate"><span class="pre">/v1/realtime?model=nvidia/nemotron-3.5-asr-streaming-0.6b</span></code>. This uses the
+shared native path (default <code class="docutils literal notranslate"><span class="pre">intent=conversation</span></code>) for ASR text. It does not
+add support for <code class="docutils literal notranslate"><span class="pre">intent=transcription</span></code>, VAD, manual commit, or conversation
+generation.</p>
+<p class="mk mk-chg" data-mk="h-9384">A session accepts 16 kHz mono PCM16 and returns text. Language is <code class="docutils literal notranslate"><span class="pre">auto</span></code> and
+decoding uses the model default: the shared session schema has no <code class="docutils literal notranslate"><span class="pre">language</span></code>
+or <code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code> fields, and <code class="docutils literal notranslate"><span class="pre">instructions</span></code> are rejected. The file
+transcription parameters above do not apply to a session.</p>
+<p data-eq="19">Run this example with a mono 16 kHz PCM16 WAV file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre data-eq="20"><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">wave</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">websockets</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">transcribe</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">wave</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">audio</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="p">(</span><span class="n">audio</span><span class="o">.</span><span class="n">getnchannels</span><span class="p">(),</span> <span class="n">audio</span><span class="o">.</span><span class="n">getsampwidth</span><span class="p">(),</span> <span class="n">audio</span><span class="o">.</span><span class="n">getframerate</span><span class="p">())</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">16000</span><span class="p">)</span>
+        <span class="n">pcm</span> <span class="o">=</span> <span class="n">audio</span><span class="o">.</span><span class="n">readframes</span><span class="p">(</span><span class="n">audio</span><span class="o">.</span><span class="n">getnframes</span><span class="p">())</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="s2">"ws://localhost:8000/v1/realtime?model=nvidia/nemotron-3.5-asr-streaming-0.6b"</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">websockets</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">url</span><span class="p">)</span> <span class="k">as</span> <span class="n">websocket</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">recv</span><span class="p">())[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"session.created"</span>
+        <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+            <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"configure"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"session.update"</span><span class="p">,</span>
+            <span class="s2">"session"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"output_modalities"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"text"</span><span class="p">]},</span>
+        <span class="p">}))</span>
+        <span class="k">assert</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">recv</span><span class="p">())[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"session.updated"</span>
+
+        <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">receive</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">event</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">recv</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"error"</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"response.output_text.delta"</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="p">[</span><span class="s2">"delta"</span><span class="p">],</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"response.output_text.done"</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Final:"</span><span class="p">,</span> <span class="n">event</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+                <span class="k">elif</span> <span class="n">event</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"sglang.input_audio.drained"</span><span class="p">:</span>
+                    <span class="k">return</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+        <span class="n">reader</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">receive</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">sequence</span><span class="p">,</span> <span class="n">offset</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pcm</span><span class="p">),</span> <span class="mi">640</span><span class="p">)):</span>
+            <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+                <span class="s2">"event_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"audio-</span><span class="si">{</span><span class="n">sequence</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"input_audio_buffer.append"</span><span class="p">,</span>
+                <span class="s2">"audio"</span><span class="p">:</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">pcm</span><span class="p">[</span><span class="n">offset</span><span class="p">:</span><span class="n">offset</span> <span class="o">+</span> <span class="mi">640</span><span class="p">])</span><span class="o">.</span><span class="n">decode</span><span class="p">(),</span>
+                <span class="s2">"sglang"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"seq"</span><span class="p">:</span> <span class="n">sequence</span><span class="p">},</span>
+            <span class="p">}))</span>
+            <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.02</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+            <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"sglang.input_audio.end"</span><span class="p">,</span>
+        <span class="p">}))</span>
+        <span class="k">await</span> <span class="n">reader</span>
+        <span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+            <span class="s2">"event_id"</span><span class="p">:</span> <span class="s2">"close"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"session.close"</span><span class="p">,</span>
+        <span class="p">}))</span>
+        <span class="k">while</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="k">await</span> <span class="n">websocket</span><span class="o">.</span><span class="n">recv</span><span class="p">())[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"session.closed"</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">transcribe</span><span class="p">(</span><span class="s2">"tests/data/query_to_draw.wav"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="mk mk-add" data-mk="h-20868">The client follows the native event sequence from the
+<a class="reference internal" href="../../../developer_reference/full_duplex_guide.html#native-full-duplex-protocol"><span class="std std-ref">Full-Duplex Guide</span></a>.
+It configures the session after <code class="docutils literal notranslate"><span class="pre">session.created</span></code> and appends audio as it is
+captured. It then sends <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.end</span></code>, waits for
+<code class="docutils literal notranslate"><span class="pre">sglang.input_audio.drained</span></code>, and closes. The session rules specific to
+Nemotron are:</p>
+<ul class="simple">
+<li><p class="mk mk-add" data-mk="h-21562">One session is one recognition stream. Open a new session for another
+recognition stream.</p></li>
+<li><p class="mk mk-chg" data-mk="h-21668">The end of input flushes a residual window and emits exactly one final
+transcript, including an empty final for an empty stream. Audio sent after
+the end is rejected.</p></li>
+<li><p class="mk mk-add" data-mk="h-21851">Closing or disconnecting cancels the stream and releases its state; it does
+not flush.</p></li>
+<li><p class="mk mk-add" data-mk="h-21954">Clearing the input buffer discards only the PCM still pending in the realtime
+runtime. An active unit and the model caches already submitted to the stage
+are preserved.</p></li>
+<li><p class="mk mk-chg" data-mk="h-22139">The 20 ms native unit is an input operation, not a model window or a first
+text latency guarantee. Short units complete without waiting for a future
+window; long appends drain all currently runnable windows. Deployment callers
+can configure <code class="docutils literal notranslate"><span class="pre">native_unit_ms</span></code> on <code class="docutils literal notranslate"><span class="pre">create_realtime_deployment</span></code>.</p></li>
+</ul>
+</section>
+<section id="h-tuning">
+<h2 class="mk mk-add" data-mk="h-22627">Tuning</h2>
+<p class="mk mk-mov" data-mk="h-22643">Tune the ASR stage with <code class="docutils literal notranslate"><span class="pre">--asr.factory.*</span></code> flags:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="mk mk-mov row-odd" data-mk="h-22846"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="mk mk-mov row-even" data-mk="h-23003"><td><p><code class="docutils literal notranslate"><span class="pre">dtype</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p></td>
+<td><p>Model dtype</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="h-23254"><td><p><code class="docutils literal notranslate"><span class="pre">num_lookahead_tokens</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>Encoder right context; the checkpoint supports <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">6</span></code>, and <code class="docutils literal notranslate"><span class="pre">13</span></code></p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="h-23864"><td><p><code class="docutils literal notranslate"><span class="pre">max_batch_size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Maximum number of requests in a scheduler batch</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="h-24154"><td><p><code class="docutils literal notranslate"><span class="pre">max_batch_wait_ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
+<td><p>Maximum wait to form a batch, in milliseconds</p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="h-24446"><td><p><code class="docutils literal notranslate"><span class="pre">enable_encoder_cuda_graph</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Capture steady-state streaming encoder batches at startup</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="h-24760"><td><p><code class="docutils literal notranslate"><span class="pre">encoder_graph_max_batch_size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Maximum captured batch size, capped by <code class="docutils literal notranslate"><span class="pre">max_batch_size</span></code> and pool capacity</p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="h-25163"><td><p><code class="docutils literal notranslate"><span class="pre">session_max_concurrency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max(4,</span> <span class="pre">max_batch_size)</span></code></p></td>
+<td><p>Concurrent hooks/ordinary requests per ASR replica</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="h-25511"><td><p><code class="docutils literal notranslate"><span class="pre">max_open_sessions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+<td><p>Open streams per ASR replica</p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="h-25785"><td><p><code class="docutils literal notranslate"><span class="pre">max_state_bytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">GiB</span></code></p></td>
+<td><p>Total reserved session state budget, excluding shared model weights</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="h-26125"><td><p><code class="docutils literal notranslate"><span class="pre">max_pcm_bytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">MiB</span></code></p></td>
+<td><p>Buffered PCM per session; consumed audio is discarded except overlap</p></td>
+</tr>
+<tr class="mk mk-mov row-even" data-mk="h-26463"><td><p><code class="docutils literal notranslate"><span class="pre">max_history_tokens</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16384</span></code></p></td>
+<td><p>Bounded token/duration history; excess fails the session</p></td>
+</tr>
+<tr class="mk mk-mov row-odd" data-mk="h-26770"><td><p><code class="docutils literal notranslate"><span class="pre">max_text_bytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">MiB</span></code></p></td>
+<td><p>Combined raw/clean transcript limit</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="mk mk-mov" data-mk="h-27101">For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre class="mk mk-mov" data-mk="h-27184"><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>nvidia/nemotron-3.5-asr-streaming-0.6b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.factory.num_lookahead_tokens<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.factory.max_batch_size<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--asr.factory.max_batch_wait_ms<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<section id="h-batching-across-sessions">
+<h3 class="mk mk-add" data-mk="h-28043">Batching across sessions</h3>
+<p class="mk mk-add" data-mk="h-28077">Each ASR replica owns one engine and one model thread. Different sessions
+share model batches while retaining separate attention, convolution and RNN-T
+caches. <code class="docutils literal notranslate"><span class="pre">session_max_concurrency</span></code> hook threads plus one inbox bridge thread
+feed that engine; when the concurrency is smaller than <code class="docutils literal notranslate"><span class="pre">max_batch_size</span></code>, the
+public path cannot submit a full batch. Replicas do not share batches.</p>
+<p class="mk mk-add" data-mk="h-28606">Offline and streaming work alternate at batch boundaries when both are ready;
+a long offline forward cannot be preempted. <code class="docutils literal notranslate"><span class="pre">max_batch_wait_ms</span></code> is a
+collection deadline, not an end-to-end latency bound.</p>
+</section>
+<section id="h-session-budgets">
+<h3 class="mk mk-add" data-mk="h-28929">Session budgets</h3>
+<p class="mk mk-add" data-mk="h-28954">Model task, PCM, cache reservation, token history and text budgets are
+bounded by the options above. Usage reports the actual persistent cache,
+history and PCM bytes; batch temporaries and shared weights are measured
+separately at process level.</p>
+<ul class="simple">
+<li><p class="mk mk-add" data-mk="h-29231">When an explicit internal-session token limit is reached, later PCM is
+validated and counted toward duration without further inference or
+buffering.</p></li>
+<li><p class="mk mk-add" data-mk="h-29396">Budget errors after stage acceptance terminate the stream; they are not a
+promise that retrying the same <code class="docutils literal notranslate"><span class="pre">seq</span></code> is safe.</p></li>
+<li><p class="mk mk-add" data-mk="h-29605">Public admission rejection follows the shared runtime’s sequence/retry
+contract.</p></li>
+</ul>
+</section>
+<section id="h-persistent-encoder-state-pool">
+<h3 class="mk mk-mov" data-mk="h-29760">Persistent encoder state pool</h3>
+<p class="mk mk-mov" data-mk="h-29799">Streaming preallocates a bounded pool for attention and convolution history.
+Each session leases one slot, and batches address state by slot ID, preserving
+stable device storage across audio windows.</p>
+<p class="mk mk-mov" data-mk="h-30006">Capacity is limited by <code class="docutils literal notranslate"><span class="pre">max_open_sessions</span></code> and <code class="docutils literal notranslate"><span class="pre">max_state_bytes</span></code>; a budget too
+small for one slot fails at startup. Completion, cancellation, failure and
+shutdown release slots, which are cleared before reuse. The pool is the sole
+streaming encoder state representation. Offline transcription is unchanged.</p>
+</section>
+<section id="h-streaming-encoder-cuda-graphs">
+<h3 class="mk mk-mov" data-mk="h-30522">Streaming encoder CUDA graphs</h3>
+<p class="mk mk-mov" data-mk="h-30561">At startup, the accelerator captures every exact subsequent-window batch size from
+<code class="docutils literal notranslate"><span class="pre">min(encoder_graph_max_batch_size,</span> <span class="pre">max_batch_size,</span> <span class="pre">pool_capacity)</span></code> down to 1,
+largest first, in one shared graph memory pool. The defaults capture B8 through
+B1. First windows and uncovered shapes use the pooled eager encoder. Capture
+failures fail startup; set <code class="docutils literal notranslate"><span class="pre">enable_encoder_cuda_graph=false</span></code> to run entirely eager.
+CUDA and Intel XPU both capture. Every other device logs once and runs entirely
+eager, including the accelerators whose platforms do record graphs, until their
+capture is measured.</p>
+<p class="mk mk-mov" data-mk="h-31347">Graphs update persistent attention, convolution and frame-count state by slot ID.
+History length therefore needs no additional buckets or Python cache packing.
+Graph workspaces and static inputs and outputs are outside <code class="docutils literal notranslate"><span class="pre">max_state_bytes</span></code>.</p>
+</section>
+</section>
+<section id="h-known-limitations">
+<h2 class="mk mk-add" data-mk="h-31720">Known Limitations</h2>
+<ul class="simple">
+<li><p class="mk mk-add" data-mk="h-31771">Nemotron supports transcription only; <code class="docutils literal notranslate"><span class="pre">/v1/audio/translations</span></code> returns
+HTTP 400. See <a class="reference internal" href="../../../basic_usage/audio_translations.html#model-support"><span class="std std-ref">Audio Translations</span></a>.</p></li>
+<li><p class="mk mk-add" data-mk="h-32092">Decoding is greedy RNN-T. Non-zero <code class="docutils literal notranslate"><span class="pre">temperature</span></code> values and non-empty
+<code class="docutils literal notranslate"><span class="pre">prompt</span></code> values are rejected.</p></li>
+<li><p class="mk mk-add" data-mk="h-32354">Segment timestamps, SRT/VTT output, and speaker diarization are not
+supported.</p></li>
+<li><p class="mk mk-add" data-mk="h-32449">The native session has no <code class="docutils literal notranslate"><span class="pre">intent=transcription</span></code>, VAD, manual commit,
+conversation generation, <code class="docutils literal notranslate"><span class="pre">language</span></code>, or <code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code>; <code class="docutils literal notranslate"><span class="pre">instructions</span></code> are
+rejected.</p></li>
+<li><p class="mk mk-add" data-mk="h-32914"><code class="docutils literal notranslate"><span class="pre">stream=true</span></code> on <code class="docutils literal notranslate"><span class="pre">/v1/audio/transcriptions</span></code> streams a complete upload and
+does not select native PCM input.</p></li>
+<li><p class="mk mk-add" data-mk="h-33184">Streaming encoder graphs are captured on CUDA and Intel XPU only; other
+devices run the encoder eager.</p></li>
+</ul>
+</section>
+</section></div></div></section></div><script type="application/json" id="partners">[["h-130", "b-130"], ["h-1075", "b-654"], ["h-4603", "b-8577"], ["h-8586", "b-12046"], ["h-8786", "b-12475"], ["h-9384", "b-13086"], ["h-21668", "b-24268"], ["h-22139", "b-24701"], ["h-22643", "b-1805"], ["h-22846", "b-2008"], ["h-23003", "b-2165"], ["h-23254", "b-2416"], ["h-23864", "b-3026"], ["h-24154", "b-3316"], ["h-24446", "b-3608"], ["h-24760", "b-3922"], ["h-25163", "b-4325"], ["h-25511", "b-4673"], ["h-25785", "b-4947"], ["h-26125", "b-5287"], ["h-26463", "b-5625"], ["h-26770", "b-5932"], ["h-27101", "b-6263"], ["h-27184", "b-6346"], ["h-29760", "b-26158"], ["h-29799", "b-26197"], ["h-30006", "b-26404"], ["h-30522", "b-26920"], ["h-30561", "b-26959"], ["h-31347", "b-27745"]]</script><script>
+(function () {
+  var left = document.getElementById('left'), right = document.getElementById('right');
+  var partners = {}, byKey = {};
+  try {
+    JSON.parse(document.getElementById('partners').textContent).forEach(function (p) { partners[p[0]] = p[1]; partners[p[1]] = p[0]; });
+  } catch (e) {}
+  document.querySelectorAll('[data-mk]').forEach(function (el) {
+    var key = el.getAttribute('data-mk');
+    byKey[key] = el;
+    if (partners[key]) el.setAttribute('data-partner', partners[key]);
+  });
+  var stops = Array.prototype.slice.call(right.querySelectorAll('[data-mk]')).concat(Array.prototype.slice.call(left.querySelectorAll('.mk-del')));
+  var idx = -1, counter = document.getElementById('counter'), sync = document.getElementById('sync');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches, programmatic = 0, lock = false, anchors = [];
+  function quiet(ms) { programmatic += 1; setTimeout(function () { programmatic -= 1; }, ms); }
+  function top(el, pane) { return el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop; }
+  function buildAnchors() {
+    var leftEq = {}, pairs = [];
+    left.querySelectorAll('[data-eq]').forEach(function (el) { leftEq[el.getAttribute('data-eq')] = el; });
+    right.querySelectorAll('[data-eq]').forEach(function (el) { var l = leftEq[el.getAttribute('data-eq')]; if (l) pairs.push([el, l]); });
+    right.querySelectorAll('.mk-chg[data-partner]').forEach(function (el) { var l = byKey[el.getAttribute('data-partner')]; if (l) pairs.push([el, l]); });
+    pairs = pairs.map(function (p) { return { r: top(p[0], right), l: top(p[1], left) }; }).sort(function (a, b) { return a.r - b.r; });
+    anchors = [{ r: 0, l: 0 }];
+    pairs.forEach(function (p) { var last = anchors[anchors.length - 1]; if (p.r > last.r && p.l >= last.l) anchors.push(p); });
+    anchors.push({ r: right.scrollHeight, l: left.scrollHeight });
+  }
+  function mapPos(y, from, to) {
+    for (var i = 1; i < anchors.length; i++) {
+      var a = anchors[i - 1], b = anchors[i];
+      if (y <= b[from]) { var span = b[from] - a[from]; return a[to] + (span > 0 ? (y - a[from]) / span : 0) * (b[to] - a[to]); }
+    }
+    return anchors[anchors.length - 1][to];
+  }
+  function align(src, dst) {
+    var target = mapPos(src.scrollTop, src === right ? 'r' : 'l', src === right ? 'l' : 'r');
+    dst.scrollTop = Math.max(0, Math.min(target, dst.scrollHeight - dst.clientHeight));
+  }
+  function show(el) {
+    document.querySelectorAll('.mk.focus').forEach(function (m) { m.classList.remove('focus'); });
+    el.classList.add('focus');
+    quiet(reduced ? 150 : 900);
+    el.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    var p = partners[el.getAttribute('data-mk')];
+    if (p && byKey[p]) { byKey[p].classList.add('focus'); byKey[p].scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' }); }
+    else if (sync.checked) { var src = el.closest('.pane-body') === right ? right : left; setTimeout(function () { align(src, src === right ? left : right); }, reduced ? 160 : 950); }
+  }
+  function go(step) {
+    if (!stops.length) return;
+    idx = (idx + step + stops.length) % stops.length;
+    counter.textContent = (idx + 1) + ' / ' + stops.length;
+    show(stops[idx]);
+  }
+  counter.textContent = '0 / ' + stops.length;
+  document.getElementById('next').addEventListener('click', function () { go(1); });
+  document.getElementById('prev').addEventListener('click', function () { go(-1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'j') { go(1); e.preventDefault(); }
+    if (e.key === 'k') { go(-1); e.preventDefault(); }
+  });
+  document.querySelectorAll('.mk[data-partner]').forEach(function (el) {
+    el.addEventListener('click', function () { var i = stops.indexOf(el); if (i >= 0) { idx = i; counter.textContent = (i + 1) + ' / ' + stops.length; } show(el); });
+  });
+  function follow(src, dst) {
+    return function () {
+      if (!sync.checked || lock || programmatic) return;
+      lock = true;
+      align(src, dst);
+      requestAnimationFrame(function () { lock = false; });
+    };
+  }
+  left.addEventListener('scroll', follow(left, right));
+  right.addEventListener('scroll', follow(right, left));
+  var pending;
+  function layout() {
+    var panes = document.querySelector('.panes');
+    document.documentElement.style.setProperty('--top', Math.round(panes.getBoundingClientRect().top + window.scrollY) + 'px');
+    buildAnchors();
+  }
+  function schedule() { clearTimeout(pending); pending = setTimeout(layout, 150); }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  layout();
+})();
+</script></body></html>
