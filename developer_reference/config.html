@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Nov 23, 2026"/>
+    <meta name="docbuild:last-update" content="Nov 29, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -364,6 +364,7 @@
 <li class="toctree-l1"><a class="reference internal" href="reference_encode_service.html">Reference Encode Service</a></li>
 <li class="toctree-l1"><a class="reference internal" href="profiler.html">Request-level profiler</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qwen3_asr_concurrency_profile.html">Qwen3-ASR High-Concurrency Benchmark and Bottleneck Profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qwen3_asr_dflash_benchmarks.html">Qwen3-ASR DFlash Benchmarks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="full_duplex_guide.html">Full-Duplex Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tts_bench.html">TTS benchmark runbook</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tts_model_integration.html">TTS Model Integration</a></li>
@@ -758,8 +759,9 @@ the entry. <code class="docutils literal notranslate"><span class="pre">sgl-omni
 source is merged, so the model path and TP size that launch decide it: only
 for that entry’s model path, with or without an <code class="docutils literal notranslate"><span class="pre">&#64;&lt;revision&gt;</span></code> pin, or a
 Hugging Face cache snapshot of it, only on CUDA, and only to a stage with
-<code class="docutils literal notranslate"><span class="pre">tp_size</span></code> 1 that does not set <code class="docutils literal notranslate"><span class="pre">disable_speculative_decoding</span></code>. Like the TP
-derivation, it fills only the <code class="docutils literal notranslate"><span class="pre">speculative_*</span></code> keys no source set.
+<code class="docutils literal notranslate"><span class="pre">tp_size</span></code> 1 that sets neither <code class="docutils literal notranslate"><span class="pre">disable_speculative_decoding</span></code> nor a
+<code class="docutils literal notranslate"><span class="pre">speculative_algorithm</span></code> other than the entry’s. Like the TP derivation, it
+fills only the <code class="docutils literal notranslate"><span class="pre">speculative_*</span></code> keys no source set.
 <code class="docutils literal notranslate"><span class="pre">sgl-omni</span> <span class="pre">config</span> <span class="pre">resolve</span></code> shows these keys and the engine block as written,
 and the pinned revision is added when the stage’s server args are built.
 <code class="docutils literal notranslate"><span class="pre">tests/unit_test/speculative/test_draft_registry.py</span></code> checks these rules, so a
@@ -1242,7 +1244,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Nov 23, 2026.
+  Last updated on Nov 29, 2026.
   <br/>
 </p>
   </div>
