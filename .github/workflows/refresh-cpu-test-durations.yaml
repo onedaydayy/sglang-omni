@@ -1,6 +1,9 @@
 name: Refresh CPU Test Durations
 
 on:
+  # E2E harness only (fork): dispatch needs the file on the default branch, so run on push.
+  push:
+    branches: ["e2e/5085-*"]
   schedule:
     - cron: "0 2 * * 1" # Weekly on Monday 02:00 UTC (10:00 Beijing)
   workflow_dispatch:
@@ -63,6 +66,10 @@ jobs:
             target_repo="${INPUT_SOURCE_REPO:-${CURRENT_REPO}}"
             trusted="${INPUT_TRUSTED_SOURCES:-main_and_merged_pr}"
             min_runs="${INPUT_MIN_RUNS:-3}"
+          elif [ "${EVENT_NAME}" = "push" ]; then
+            target_repo="sgl-project/sglang-omni"
+            trusted="main_and_merged_pr"
+            min_runs="3"
           else
             target_repo="${CURRENT_REPO}"
             trusted="main_and_merged_pr"
