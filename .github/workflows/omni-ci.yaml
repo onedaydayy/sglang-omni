@@ -204,7 +204,8 @@ jobs:
 
       - name: Locate refreshed CPU duration artifact
         id: find_durations
-        if: ${{ steps.plan.outputs.run_self_hosted == 'true' && (github.event_name == 'workflow_dispatch' || steps.approval.outputs.approved == 'true') }}
+        # E2E harness only (fork baseline): use the committed weights, as when no artifact exists.
+        if: ${{ false }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
