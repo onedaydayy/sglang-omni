@@ -106,8 +106,9 @@ def build_partition_arguments(
     allow_empty_partition: bool = False,
     plugin_name: str = "scripts.ci.utils.pytest_partition",
     extra_arguments: Sequence[str] = (),
+    record_coverage: bool = True,
 ) -> list[str]:
-    """Assemble CLI flags for running partitioned pytest in a subprocess."""
+    """Assemble CLI flags for a partitioned pytest subprocess, recording coverage as CI does."""
     arguments = [
         target,
         *extra_arguments,
@@ -124,7 +125,23 @@ def build_partition_arguments(
         arguments.append("--allow-empty-partition")
     else:
         pass
+    if record_coverage:
+        arguments.extend(
+            [
+                "-p",
+                f"{plugin_name}_coverage",
+                "--partition-coverage-dir",
+                str(coverage_directory(durations_file) / f"shard-{partition_id}"),
+            ]
+        )
+    else:
+        pass
     return arguments
+
+
+def coverage_directory(durations_file: Path) -> Path:
+    """Return where the shards of one workspace write their coverage reports."""
+    return durations_file.parent / "partition-coverage"
 
 
 def setup_workspace(
@@ -870,11 +887,13 @@ def test_pytest_partition_allow_empty_partition_exits_zero_only_when_baseline_is
         )
 
     allowed_arguments = mixed_arguments(True, ["-m", "not accelerator"])
-    environment_arguments = [
-        argument
-        for argument in allowed_arguments
-        if argument not in {"-p", "scripts.ci.utils.pytest_partition"}
-    ]
+    partition_plugin_index = allowed_arguments.index(
+        "scripts.ci.utils.pytest_partition"
+    )
+    environment_arguments = (
+        allowed_arguments[: partition_plugin_index - 1]
+        + allowed_arguments[partition_plugin_index + 1 :]
+    )
 
     def run_mixed(
         pytest_arguments: list[str],
@@ -1282,7 +1301,7 @@ def test_pytest_partition_keeps_pre_import_skip_enabled_on_repository_test_tree(
     durations_file = REPO_ROOT / ".github" / "unit_test_durations.json"
     script = (
         "import json, pytest\nfrom scripts.ci.utils import pytest_partition\n"
-        f"config = pytest.Config.fromdictargs({{}}, ['--noconftest', {str(REPO_ROOT / 'tests')!r}, '-p', 'scripts.ci.utils.pytest_partition', '--auto-partition-id=0', '--auto-partition-size=8', '--partition-model-file', {str(durations_file)!r}])\n"
+        f"config = pytest.Config.fromdictargs({{}}, ['--noconftest', {str(REPO_ROOT / 'tests')!r}, '-p', 'scripts.ci.utils.pytest_partition', '--auto-partition-id=0', '--auto-partition-size=8', '--partition-model-file', {str(durations_file)!r}, '-p', 'scripts.ci.utils.pytest_partition_coverage', '--partition-coverage-dir', {str(tmp_path / 'coverage')!r}])\n"
         "config.option.noconftest = False\nplan = pytest_partition.build_partition_plan(config, 0, 8)\nassert plan is not None\n"
         "print(json.dumps({'disable': plan.disable_ignore_collect, 'fixtures': sorted(plan.fixture_plugin_relative_paths), 'unselected': len(plan.unselected_relative_paths)}))\n"
     )
@@ -1307,9 +1326,6 @@ def test_pytest_partition_keeps_pre_import_skip_enabled_on_repository_test_tree(
     assert isinstance(payload["unselected"], int) and payload["unselected"] > 0
 
 
-COVERAGE_PLUGIN_ARGUMENTS = ("-p", "scripts.ci.utils.pytest_partition_coverage")
-
-
 def run_coverage_check(
     workspace: Path,
     stub_root: Path,
@@ -1318,7 +1334,7 @@ def run_coverage_check(
     tmp_path: Path,
 ) -> tuple[list[SubprocessPytestResult], Path]:
     """Run the reference collection and every shard as CI does, each with its own report directory."""
-    manifest_root = tmp_path / "coverage"
+    manifest_root = coverage_directory(durations_file)
     run_pytest_subprocess(
         workspace,
         stub_root,
@@ -1326,7 +1342,8 @@ def run_coverage_check(
             "tests/",
             "--collect-only",
             "-q",
-            *COVERAGE_PLUGIN_ARGUMENTS,
+            "-p",
+            "scripts.ci.utils.pytest_partition_coverage",
             "--partition-coverage-dir",
             str(manifest_root / "collect"),
         ],
@@ -1342,12 +1359,7 @@ def run_coverage_check(
                 partition_size,
                 durations_file,
                 allow_empty_partition=True,
-                extra_arguments=[
-                    "-x",
-                    *COVERAGE_PLUGIN_ARGUMENTS,
-                    "--partition-coverage-dir",
-                    str(manifest_root / f"shard-{partition_id}"),
-                ],
+                extra_arguments=["-x"],
             ),
             tmp_path / f"coverage_shard{partition_id}.xml",
         )
@@ -1377,6 +1389,39 @@ def test_partition_coverage_fails_when_an_import_side_effect_hides_a_test(
     output = capsys.readouterr().out
     assert "1 missing test(s): tests/test_b.py::test_hidden." in output
     assert "duplicated" not in output and "unexpected" not in output
+
+
+def test_pytest_partition_imports_every_file_without_a_coverage_report(
+    tmp_path: Path,
+) -> None:
+    """Without a coverage report to check, the shard owning test_b sees the test that test_a defines and fails, as on main."""
+    workspace, stub_root, durations_file = setup_workspace(
+        tmp_path,
+        {
+            "tests/test_a.py": 'import os\nos.environ["FLAG5084"] = "1"\ndef test_ok():\n    pass\n',
+            "tests/test_b.py": 'import os\nif os.getenv("FLAG5084"):\n    def test_hidden():\n        assert False\ndef test_always():\n    pass\n',
+        },
+    )
+
+    shards = [
+        run_pytest_subprocess(
+            workspace,
+            stub_root,
+            build_partition_arguments(
+                "tests/", partition_id, 2, durations_file, record_coverage=False
+            ),
+            tmp_path / f"unrecorded_shard{partition_id}.xml",
+        )
+        for partition_id in range(2)
+    ]
+
+    assert sorted(shard.returncode for shard in shards) == [0, 1]
+    assert sorted(case for shard in shards for case in shard.executed_cases) == [
+        ("tests.test_a", "test_ok"),
+        ("tests.test_b", "test_always"),
+        ("tests.test_b", "test_hidden"),
+    ]
+    assert not coverage_directory(durations_file).exists()
 
 
 def test_partition_coverage_accepts_exact_shards_and_ignores_the_empty_shard_probe(
@@ -1421,6 +1466,7 @@ def build_manifest(
     finished: bool = True,
     exit_status: int = 0,
     commit: str = "abc",
+    collection_records: Sequence[partition_coverage.CollectionRecord] = (),
 ) -> partition_coverage.LoadedManifest:
     """Build a manifest whose selected tests all passed."""
     return partition_coverage.LoadedManifest(
@@ -1436,7 +1482,7 @@ def build_manifest(
             finished=finished,
             exit_status=exit_status,
             selected_node_ids=list(selected_node_ids),
-            collection_records=[],
+            collection_records=list(collection_records),
             outcome_by_node_id=(
                 {node_id: "passed" for node_id in selected_node_ids}
                 if exit_status == 0
@@ -1537,4 +1583,51 @@ def test_partition_coverage_uses_the_final_attempt_and_requires_a_reference() ->
     )
     assert partition_coverage.verify_coverage(retried_shards).errors == [
         "The unpartitioned reference collection left no report."
+    ]
+    assert partition_coverage.verify_coverage([REFERENCE_MANIFEST]).errors == [
+        "No shard left a report."
+    ]
+
+
+def test_partition_coverage_needs_each_collection_record_in_some_shard() -> None:
+    """A module that skips itself at import may be imported by several shards, but by at least one."""
+    record = partition_coverage.CollectionRecord(nodeid="v.py", outcome="skipped")
+    reference = build_manifest("reference", ["t.py::a"], collection_records=[record])
+    shard_with_record = build_manifest(
+        "shard", ["t.py::a"], 0, collection_records=[record]
+    )
+
+    assert (
+        partition_coverage.verify_coverage(
+            [reference, shard_with_record, build_manifest("shard", [], 1)]
+        ).errors
+        == []
+    )
+    assert (
+        partition_coverage.verify_coverage(
+            [
+                reference,
+                shard_with_record,
+                build_manifest("shard", [], 1, collection_records=[record]),
+            ]
+        ).errors
+        == []
+    )
+    assert partition_coverage.verify_coverage(
+        [
+            reference,
+            build_manifest("shard", ["t.py::a"], 0),
+            build_manifest("shard", [], 1),
+        ]
+    ).errors == [
+        "No shard reproduced these collection results of unpartitioned pytest: 1 record(s): v.py (skipped)."
+    ]
+    assert partition_coverage.verify_coverage(
+        [
+            build_manifest("reference", ["t.py::a"]),
+            shard_with_record,
+            build_manifest("shard", [], 1),
+        ]
+    ).errors == [
+        "Shards reported collection results that unpartitioned pytest does not: 1 record(s): v.py (skipped)."
     ]

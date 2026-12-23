@@ -556,7 +556,18 @@ jobs:
           export PYTHONPATH="$PWD"
           selection=(tests/ -m "not benchmark and not accelerator")
           coverage_report=(-p scripts.ci.utils.pytest_partition_coverage --partition-coverage-dir "$RUNNER_TEMP/partition-coverage")
-          if [ "$PARTITION" = collect ]; then
+          if [ ! -f scripts/ci/utils/pytest_partition_coverage.py ]; then
+            # note (onedaydayy): PRs branched before the coverage check lack its plugin and --allow-empty-partition, and their partitions import every file.
+            if [ "$PARTITION" = collect ]; then
+              echo "::notice::This revision predates the partition coverage check; its partitions import every test file."
+            else
+              bash .github/scripts/run_flaky_pytest.sh \
+                pytest "${selection[@]}" -v -x \
+                -p scripts.ci.utils.pytest_partition --auto-partition-id "$PARTITION" \
+                --auto-partition-size "$PARTITIONS" --partition-model-file .github/unit_test_durations.json \
+                --junitxml="$RUNNER_TEMP/unit-test.xml"
+            fi
+          elif [ "$PARTITION" = collect ]; then
             "$OMNI_CI_PYTHON" -m pytest "${selection[@]}" --collect-only -qq "${coverage_report[@]}"
           else
             bash .github/scripts/run_flaky_pytest.sh \
@@ -572,6 +583,7 @@ jobs:
         with:
           name: cpu-coverage-${{ matrix.partition }}-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/partition-coverage/
+          if-no-files-found: ignore
           retention-days: 7
 
       - name: Upload partition results
@@ -618,7 +630,15 @@ jobs:
           path: ${{ runner.temp }}/partition-coverage
 
       - name: Check that the shards ran every selected test exactly once
-        run: python3 scripts/ci/utils/partition_coverage.py "$RUNNER_TEMP/partition-coverage"
+        run: |
+          if [ -f scripts/ci/utils/partition_coverage.py ]; then
+            python3 scripts/ci/utils/partition_coverage.py "$RUNNER_TEMP/partition-coverage"
+          elif [ -n "$(find "$RUNNER_TEMP/partition-coverage" -name '*.json' -print -quit 2>/dev/null)" ]; then
+            echo "::error::The shards recorded coverage reports, but this revision has no scripts/ci/utils/partition_coverage.py to check them."
+            exit 1
+          else
+            echo "::notice::This revision predates the partition coverage check; its partitions import every test file."
+          fi
 
   pr-test:
     name: PR Test

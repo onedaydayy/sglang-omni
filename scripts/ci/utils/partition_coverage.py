@@ -120,9 +120,12 @@ def verify_coverage(loaded: Sequence[LoadedManifest]) -> CoverageReport:
         for candidates in shards_by_partition_id.values()
         for candidate in candidates
     }
-    if len(partition_sizes) != 1:
+    if not partition_sizes:
+        report.errors.append("No shard left a report.")
+        return report
+    elif len(partition_sizes) > 1:
         report.errors.append(
-            f"Shard reports disagree on the partition count or none exist: {sorted(map(str, partition_sizes))}."
+            f"Shard reports disagree on the partition count: {sorted(map(str, partition_sizes))}."
         )
         return report
     else:
@@ -146,7 +149,7 @@ def verify_coverage(loaded: Sequence[LoadedManifest]) -> CoverageReport:
             if candidate.manifest["run_attempt"] == shard["run_attempt"]
         ]
         if any(
-            attempt["selected_node_ids"] != shard["selected_node_ids"]
+            Counter(attempt["selected_node_ids"]) != Counter(shard["selected_node_ids"])
             for attempt in same_run_attempts
         ):
             report.errors.append(
@@ -182,12 +185,10 @@ def verify_coverage(loaded: Sequence[LoadedManifest]) -> CoverageReport:
     else:
         pass
     expected = Counter(reference["selected_node_ids"])
-    owners_by_node_id: dict[str, list[int]] = {}
-    for partition_id, shard in final_shards.items():
-        for node_id in shard["selected_node_ids"]:
-            owners_by_node_id.setdefault(node_id, []).append(partition_id)
     actual = Counter(
-        {node_id: len(owners) for node_id, owners in owners_by_node_id.items()}
+        node_id
+        for shard in final_shards.values()
+        for node_id in shard["selected_node_ids"]
     )
     missing = expected - actual
     surplus = actual - expected
@@ -203,21 +204,21 @@ def verify_coverage(loaded: Sequence[LoadedManifest]) -> CoverageReport:
     )
     if missing:
         report.errors.append(
-            "Unpartitioned pytest selects tests that no shard ran: "
+            "Unpartitioned pytest selects tests that no shard selected: "
             + format_node_ids("missing test(s)", missing)
         )
     else:
         pass
     if duplicated:
         report.errors.append(
-            "More than one shard ran the same test: "
+            "More than one shard selected the same test: "
             + format_node_ids("duplicated test(s)", duplicated)
         )
     else:
         pass
     if unexpected:
         report.errors.append(
-            "Shards ran tests that unpartitioned pytest does not select: "
+            "Shards selected tests that unpartitioned pytest does not: "
             + format_node_ids("unexpected test(s)", unexpected)
         )
     else:
