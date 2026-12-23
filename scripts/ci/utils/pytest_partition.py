@@ -112,8 +112,10 @@ def build_partition_plan(
         and config.cache is not None
         and bool(config.cache.get("cache/lastfailed", {}))
     )
+    # note (onedaydayy): an import can define tests in another file, so only a run whose selection partition_coverage checks may skip files before import.
     disable_skip = (
-        has_active_lastfailed
+        config.getoption("--partition-coverage-dir", default=None) is None
+        or has_active_lastfailed
         or inspection.has_custom_collector_hooks(config, conftests, search_roots)
         or any(
             plugins.classify_pytest_plugins_declaration(conftest_path, search_roots)
