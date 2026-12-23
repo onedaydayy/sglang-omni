@@ -52,6 +52,7 @@ class CoverageRecorder:
         else:
             pass
 
+    @pytest.hookimpl(trylast=True)
     def pytest_collection_finish(self, session: pytest.Session) -> None:
         self.manifest["selected_node_ids"] = [item.nodeid for item in session.items]
         self.write_manifest()

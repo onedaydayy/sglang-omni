@@ -40,20 +40,16 @@ class CoverageManifest(TypedDict):
     outcome_by_node_id: dict[str, TestOutcome]
 
 
-@dataclass(frozen=True, kw_only=True)
-class LoadedManifest:
-    path: Path
-    manifest: CoverageManifest
-
-
 @dataclass(kw_only=True)
 class CoverageReport:
     errors: list[str] = field(default_factory=list)
     summary_lines: list[str] = field(default_factory=list)
 
 
-def load_manifests(manifest_directory: Path) -> tuple[list[LoadedManifest], list[str]]:
-    loaded: list[LoadedManifest] = []
+def load_manifests(
+    manifest_directory: Path,
+) -> tuple[list[CoverageManifest], list[str]]:
+    loaded: list[CoverageManifest] = []
     errors: list[str] = []
     for manifest_path in sorted(manifest_directory.rglob("*.json")):
         try:
@@ -68,17 +64,14 @@ def load_manifests(manifest_directory: Path) -> tuple[list[LoadedManifest], list
                 f"{manifest_path}: unsupported coverage manifest format {manifest.get('format_version')!r}."
             )
         else:
-            loaded.append(LoadedManifest(path=manifest_path, manifest=manifest))
+            loaded.append(manifest)
     return loaded, errors
 
 
-def latest_attempt(candidates: Sequence[LoadedManifest]) -> LoadedManifest:
+def latest_attempt(candidates: Sequence[CoverageManifest]) -> CoverageManifest:
     return max(
         candidates,
-        key=lambda candidate: (
-            candidate.manifest["run_attempt"],
-            candidate.manifest["pytest_attempt"],
-        ),
+        key=lambda candidate: (candidate["run_attempt"], candidate["pytest_attempt"]),
     )
 
 
@@ -90,16 +83,14 @@ def format_node_ids(label: str, node_ids: Counter[str]) -> str:
     return f"{len(listed)} {label}: {shown}{suffix}."
 
 
-def verify_coverage(loaded: Sequence[LoadedManifest]) -> CoverageReport:
+def verify_coverage(loaded: Sequence[CoverageManifest]) -> CoverageReport:
     """Compare the shards' selections with the reference collection of the same commit."""
     report = CoverageReport()
-    references = [
-        candidate for candidate in loaded if candidate.manifest["role"] == "reference"
-    ]
-    shards_by_partition_id: dict[int, list[LoadedManifest]] = {}
+    references = [candidate for candidate in loaded if candidate["role"] == "reference"]
+    shards_by_partition_id: dict[int, list[CoverageManifest]] = {}
     for candidate in loaded:
-        partition_id = candidate.manifest["partition_id"]
-        if candidate.manifest["role"] == "shard" and partition_id is not None:
+        partition_id = candidate["partition_id"]
+        if candidate["role"] == "shard" and partition_id is not None:
             shards_by_partition_id.setdefault(partition_id, []).append(candidate)
         else:
             pass
@@ -107,7 +98,7 @@ def verify_coverage(loaded: Sequence[LoadedManifest]) -> CoverageReport:
         report.errors.append("The unpartitioned reference collection left no report.")
         return report
     else:
-        reference = latest_attempt(references).manifest
+        reference = latest_attempt(references)
     if not reference["finished"]:
         report.errors.append(
             "The unpartitioned reference collection did not finish, so its test list is incomplete."
@@ -116,7 +107,7 @@ def verify_coverage(loaded: Sequence[LoadedManifest]) -> CoverageReport:
     else:
         pass
     partition_sizes = {
-        candidate.manifest["partition_size"]
+        candidate["partition_size"]
         for candidates in shards_by_partition_id.values()
         for candidate in candidates
     }
@@ -141,12 +132,12 @@ def verify_coverage(loaded: Sequence[LoadedManifest]) -> CoverageReport:
         pass
     final_shards: dict[int, CoverageManifest] = {}
     for partition_id, candidates in sorted(shards_by_partition_id.items()):
-        shard = latest_attempt(candidates).manifest
+        shard = latest_attempt(candidates)
         final_shards[partition_id] = shard
         same_run_attempts = [
-            candidate.manifest
+            candidate
             for candidate in candidates
-            if candidate.manifest["run_attempt"] == shard["run_attempt"]
+            if candidate["run_attempt"] == shard["run_attempt"]
         ]
         if any(
             Counter(attempt["selected_node_ids"]) != Counter(shard["selected_node_ids"])

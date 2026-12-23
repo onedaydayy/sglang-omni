@@ -1424,6 +1424,43 @@ def test_pytest_partition_imports_every_file_without_a_coverage_report(
     assert not coverage_directory(durations_file).exists()
 
 
+@pytest.mark.parametrize(
+    "conftest_source",
+    [
+        "import pytest\n@pytest.hookimpl(wrapper=True, tryfirst=True)\ndef pytest_collection_modifyitems(config, items):\n    yield\n    config.hook.pytest_deselected(items=items[1::2])\n    items[:] = items[::2]\n",
+        "def pytest_collection_finish(session):\n    session.items[:] = session.items[::2]\n",
+        POSITIONAL_SELECTION_CONFTEST,
+    ],
+    ids=[
+        "tryfirst-wrapper-after-yield",
+        "collection-finish",
+        "wrong-item-local-declaration",
+    ],
+)
+def test_partition_coverage_reports_hooks_that_select_after_the_partition(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], conftest_source: str
+) -> None:
+    """Selection the partition cannot run first, or a wrong item-local declaration, still lets both shards pass, and the coverage check reports it."""
+    workspace, stub_root, durations_file = setup_workspace(
+        tmp_path,
+        {
+            "conftest.py": conftest_source,
+            "tests/test_a.py": "def test_a(): pass\n",
+            "tests/test_b.py": "def test_b(): pass\ndef test_c(): assert False\n",
+        },
+    )
+
+    shards, manifest_root = run_coverage_check(
+        workspace, stub_root, durations_file, 2, tmp_path
+    )
+
+    assert [shard.returncode for shard in shards] == [0, 0]
+    assert partition_coverage.main([str(manifest_root)]) == 1
+    output = capsys.readouterr().out
+    assert "1 missing test(s): tests/test_b.py::test_c." in output
+    assert "1 unexpected test(s): tests/test_b.py::test_b." in output
+
+
 def test_partition_coverage_accepts_exact_shards_and_ignores_the_empty_shard_probe(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -1467,27 +1504,24 @@ def build_manifest(
     exit_status: int = 0,
     commit: str = "abc",
     collection_records: Sequence[partition_coverage.CollectionRecord] = (),
-) -> partition_coverage.LoadedManifest:
+) -> partition_coverage.CoverageManifest:
     """Build a manifest whose selected tests all passed."""
-    return partition_coverage.LoadedManifest(
-        path=Path(f"{role}-{partition_id}-{pytest_attempt}.json"),
-        manifest=partition_coverage.CoverageManifest(
-            format_version=partition_coverage.MANIFEST_FORMAT_VERSION,
-            role=role,
-            partition_id=partition_id,
-            partition_size=None if partition_id is None else 2,
-            commit=commit,
-            run_attempt=1,
-            pytest_attempt=pytest_attempt,
-            finished=finished,
-            exit_status=exit_status,
-            selected_node_ids=list(selected_node_ids),
-            collection_records=list(collection_records),
-            outcome_by_node_id=(
-                {node_id: "passed" for node_id in selected_node_ids}
-                if exit_status == 0
-                else {}
-            ),
+    return partition_coverage.CoverageManifest(
+        format_version=partition_coverage.MANIFEST_FORMAT_VERSION,
+        role=role,
+        partition_id=partition_id,
+        partition_size=None if partition_id is None else 2,
+        commit=commit,
+        run_attempt=1,
+        pytest_attempt=pytest_attempt,
+        finished=finished,
+        exit_status=exit_status,
+        selected_node_ids=list(selected_node_ids),
+        collection_records=list(collection_records),
+        outcome_by_node_id=(
+            {node_id: "passed" for node_id in selected_node_ids}
+            if exit_status == 0
+            else {}
         ),
     )
 
@@ -1526,13 +1560,7 @@ REFERENCE_MANIFEST = build_manifest("reference", ["t.py::a", "t.py::b", "u.py::c
         (
             [
                 build_manifest("shard", ["t.py::a", "t.py::b"], 0),
-                partition_coverage.LoadedManifest(
-                    path=Path("unrun.json"),
-                    manifest={
-                        **build_manifest("shard", ["u.py::c"], 1).manifest,
-                        "outcome_by_node_id": {},
-                    },
-                ),
+                {**build_manifest("shard", ["u.py::c"], 1), "outcome_by_node_id": {}},
             ],
             "Shard 1 exited 0 without running 1 selected test(s): u.py::c.",
         ),
@@ -1563,7 +1591,7 @@ REFERENCE_MANIFEST = build_manifest("reference", ["t.py::a", "t.py::b", "u.py::c
     ],
 )
 def test_partition_coverage_reports_each_way_the_shards_can_diverge(
-    manifests: list[partition_coverage.LoadedManifest], expected_error: str
+    manifests: list[partition_coverage.CoverageManifest], expected_error: str
 ) -> None:
     report = partition_coverage.verify_coverage([REFERENCE_MANIFEST, *manifests])
 
