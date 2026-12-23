@@ -1424,6 +1424,38 @@ def test_pytest_partition_imports_every_file_without_a_coverage_report(
     assert not coverage_directory(durations_file).exists()
 
 
+@pytest.mark.parametrize(
+    "conftest_source",
+    [
+        "import pytest\n@pytest.hookimpl(wrapper=True, tryfirst=True)\ndef pytest_collection_modifyitems(config, items):\n    yield\n    config.hook.pytest_deselected(items=items[1::2])\n    items[:] = items[::2]\n",
+        "def pytest_collection_finish(session):\n    session.items[:] = session.items[::2]\n",
+    ],
+    ids=["tryfirst-wrapper-after-yield", "collection-finish"],
+)
+def test_partition_coverage_reports_hooks_that_select_after_the_partition(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], conftest_source: str
+) -> None:
+    """Selection the partition cannot run first still lets both shards pass, and the coverage check reports it."""
+    workspace, stub_root, durations_file = setup_workspace(
+        tmp_path,
+        {
+            "conftest.py": conftest_source,
+            "tests/test_a.py": "def test_a(): pass\n",
+            "tests/test_b.py": "def test_b(): pass\ndef test_c(): assert False\n",
+        },
+    )
+
+    shards, manifest_root = run_coverage_check(
+        workspace, stub_root, durations_file, 2, tmp_path
+    )
+
+    assert [shard.returncode for shard in shards] == [0, 0]
+    assert partition_coverage.main([str(manifest_root)]) == 1
+    output = capsys.readouterr().out
+    assert "1 missing test(s): tests/test_b.py::test_c." in output
+    assert "1 unexpected test(s): tests/test_b.py::test_b." in output
+
+
 def test_partition_coverage_accepts_exact_shards_and_ignores_the_empty_shard_probe(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
