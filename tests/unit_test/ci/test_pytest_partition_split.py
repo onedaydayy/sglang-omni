@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pytest
 
+from scripts.ci.utils import partition_coverage
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -121,7 +123,7 @@ def run_split_shard(
     extra_pythonpath: Sequence[Path] = (),
     include_repo_root: bool = True,
 ) -> SplitSubprocessResult:
-    """Run one partitioned pytest subprocess and parse its executed JUnit cases."""
+    """Run one partitioned pytest subprocess that records coverage as CI does, and parse its executed JUnit cases."""
     pythonpath_entries = [str(stub_root)]
     if include_repo_root:
         pythonpath_entries.append(str(REPO_ROOT))
@@ -143,6 +145,14 @@ def run_split_shard(
     ]
     if allow_empty_partition:
         arguments.append("--allow-empty-partition")
+    arguments.extend(
+        [
+            "-p",
+            f"{plugin_name}_coverage",
+            "--partition-coverage-dir",
+            str(durations_file.parent / "partition-coverage" / f"shard-{partition_id}"),
+        ]
+    )
     completed = subprocess.run(
         [
             sys.executable,
@@ -1007,3 +1017,79 @@ def test_oversized_split_works_with_allow_empty_partition_and_short_plugin_name(
     assert shard_zero.executed_cases + shard_one.executed_cases == [
         ("tests.test_single_heavy", "test_cpu_heavy")
     ]
+
+
+def test_partition_coverage_accepts_a_split_file_and_reports_a_dropped_case(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The coverage check counts the cases of a file split across shards, and a case one shard drops is missing."""
+    workspace, stub_root, durations_file = setup_split_workspace(
+        tmp_path,
+        {
+            "tests/unit_test/giant/test_giant.py": "def test_heavy_one() -> None:\n    assert True\n\ndef test_heavy_two() -> None:\n    assert True\n",
+            "tests/unit_test/peer/test_peer.py": "def test_peer_case() -> None:\n    assert True\n",
+        },
+        {
+            "tests/unit_test/giant/test_giant.py": 200.0,
+            "tests/unit_test/giant/test_giant.py::test_heavy_one": 100.0,
+            "tests/unit_test/giant/test_giant.py::test_heavy_two": 100.0,
+            "tests/unit_test/peer/test_peer.py": 40.0,
+        },
+    )
+    coverage_root = durations_file.parent / "partition-coverage"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "tests/",
+            "--collect-only",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            "-p",
+            "scripts.ci.utils.pytest_partition_coverage",
+            "--partition-coverage-dir",
+            str(coverage_root / "collect"),
+        ],
+        cwd=workspace,
+        env={
+            **os.environ,
+            "PYTHONPATH": os.pathsep.join([str(stub_root), str(REPO_ROOT)]),
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        },
+        capture_output=True,
+        check=True,
+    )
+
+    shard_zero, shard_one = run_two_shards(
+        workspace, stub_root, durations_file, tmp_path, "coverage"
+    )
+
+    giant_cases = [
+        name
+        for shard in (shard_zero, shard_one)
+        for classname, name in shard.executed_cases
+        if classname.endswith("test_giant")
+    ]
+    assert (shard_zero.returncode, shard_one.returncode) == (0, 0)
+    assert sorted(giant_cases) == ["test_heavy_one", "test_heavy_two"]
+    assert all(
+        any(classname.endswith("test_giant") for classname, _ in shard.executed_cases)
+        for shard in (shard_zero, shard_one)
+    )
+    assert partition_coverage.main([str(coverage_root)]) == 0
+    shard_manifest_path = next((coverage_root / "shard-0").glob("attempt-*.json"))
+    shard_manifest = json.loads(shard_manifest_path.read_text(encoding="utf-8"))
+    dropped_node_id = next(
+        node_id
+        for node_id in shard_manifest["selected_node_ids"]
+        if "test_giant" in node_id
+    )
+    shard_manifest["selected_node_ids"].remove(dropped_node_id)
+    del shard_manifest["outcome_by_node_id"][dropped_node_id]
+    shard_manifest_path.write_text(json.dumps(shard_manifest), encoding="utf-8")
+    capsys.readouterr()
+
+    assert partition_coverage.main([str(coverage_root)]) == 1
+    assert f"1 missing test(s): {dropped_node_id}." in capsys.readouterr().out
