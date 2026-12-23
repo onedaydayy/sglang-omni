@@ -417,7 +417,8 @@ Relevant model CI ownership:
 - CI env alignment on the H100 repro host: `source .github/scripts/ci_env.sh`
   then `source omni/bin/activate`.
   Omni CI (`omni-ci.yaml`) runs eight CPU unit-test partitions on GitHub-hosted
-  Ubuntu VMs directly after preflight, in parallel with shared H100 setup and PR Test
+  Ubuntu VMs directly after preflight (an unpartitioned collection alongside them
+  checks that the partitions run every selected test exactly once), in parallel with shared H100 setup and PR Test
   (`test.yaml` accelerator unit tests). When PR Test finishes, ASR CI, TTS CI,
   MPS CI and Omni model CI start independently and run in parallel without
   waiting for the hosted CPU partitions (MPS uses `github.sha`, the merge commit
