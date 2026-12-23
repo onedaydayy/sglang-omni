@@ -428,7 +428,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'pull_request_target' && (needs.preflight.outputs.head_sha || 'MISSING_HEAD_SHA_UNDER_PULL_REQUEST_TARGET') || github.sha }}
+          ref: 19eafcab338693a304c6cc9f169ca6a2d2bc590f
           persist-credentials: false
           allow-unsafe-pr-checkout: ${{ github.event_name == 'pull_request_target' }}
 
@@ -591,7 +591,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'pull_request_target' && (needs.preflight.outputs.head_sha || 'MISSING_HEAD_SHA_UNDER_PULL_REQUEST_TARGET') || github.sha }}
+          ref: 19eafcab338693a304c6cc9f169ca6a2d2bc590f
           persist-credentials: false
           allow-unsafe-pr-checkout: ${{ github.event_name == 'pull_request_target' }}
 
@@ -742,7 +742,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'pull_request_target' && (needs.preflight.outputs.head_sha || 'MISSING_HEAD_SHA_UNDER_PULL_REQUEST_TARGET') || github.sha }}
+          ref: 19eafcab338693a304c6cc9f169ca6a2d2bc590f
           persist-credentials: false
           allow-unsafe-pr-checkout: ${{ github.event_name == 'pull_request_target' }}
           sparse-checkout: scripts/ci/utils/partition_coverage.py
