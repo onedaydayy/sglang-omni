@@ -364,7 +364,7 @@ index 4ca215b..5462370 100644
 +golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
 +golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
 diff --git a/hfhub/cache_files.go b/hfhub/cache_files.go
-index ebca161..826a389 100644
+index ebca161..fc42d76 100644
 --- a/hfhub/cache_files.go
 +++ b/hfhub/cache_files.go
 @@ -85,7 +85,7 @@ func writeAtomic(path string, data []byte) error {
@@ -376,7 +376,16 @@ index ebca161..826a389 100644
  }
  
  // linkSnapshot makes snapshots/<commit>/<path> → ../../blobs/<blob> for
-@@ -113,7 +113,7 @@ func linkSnapshot(repoDir, commit string, files []remoteFile) error {
+@@ -101,6 +101,8 @@ func linkSnapshot(repoDir, commit string, files []remoteFile) error {
+ 	if !exists {
+ 		dir = final + ".incomplete"
+ 		os.RemoveAll(dir)
++	} else if err := removeAbandonedCopies(dir, files); err != nil {
++		return err
+ 	}
+ 	for _, f := range files {
+ 		link := filepath.Join(dir, filepath.FromSlash(f.Path))
+@@ -113,7 +115,7 @@ func linkSnapshot(repoDir, commit string, files []remoteFile) error {
  			continue
  		}
  		os.Remove(link)
@@ -829,10 +838,10 @@ index 744442a..2d449dd 100644
  	if MaskToken("hf_abcdefghijkl") != "hf_…ijkl" || MaskToken("short") != "•••••" {
 diff --git a/hfhub/link_unix.go b/hfhub/link_unix.go
 new file mode 100644
-index 0000000..9ed6e9b
+index 0000000..20a0f7b
 --- /dev/null
 +++ b/hfhub/link_unix.go
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,14 @@
 +//go:build !windows
 +
 +package hfhub
@@ -844,12 +853,15 @@ index 0000000..9ed6e9b
 +func linkBlobFile(target, link, _ string) error {
 +	return os.Symlink(target, link)
 +}
++
++// removeAbandonedCopies has nothing to do: linkBlobFile makes no copies here.
++func removeAbandonedCopies(string, []remoteFile) error { return nil }
 diff --git a/hfhub/link_open_windows_test.go b/hfhub/link_open_windows_test.go
 new file mode 100644
-index 0000000..3203dd6
+index 0000000..006f6db
 --- /dev/null
 +++ b/hfhub/link_open_windows_test.go
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,90 @@
 +//go:build windows
 +
 +package hfhub
@@ -865,9 +877,10 @@ index 0000000..3203dd6
 +
 +// TestRelinkKeepsAnOpenSharedBlob: on Windows a snapshot entry is usually a
 +// hard link to its blob (no symlink privilege). Linking an existing snapshot
-+// again while another process has the entry open (a model server loading it)
-+// must leave the blob whole: the entry cannot be removed then, and copying
-+// onto it would truncate the blob that every app's entries share.
++// again while another process has the entry open without delete sharing
++// (os.Open, Python's open, C's fopen) must leave the blob whole: the entry
++// cannot be removed then, and copying onto it would truncate the blob that
++// every app's entries share.
 +func TestRelinkKeepsAnOpenSharedBlob(t *testing.T) {
 +	repo := t.TempDir()
 +	commit := "abc"
@@ -939,29 +952,303 @@ index 0000000..3203dd6
 +		t.Fatalf("the entry reads %q, want the blob's content", got)
 +	}
 +}
-diff --git a/hfhub/link_windows.go b/hfhub/link_windows.go
+diff --git a/hfhub/link_copy_windows_test.go b/hfhub/link_copy_windows_test.go
 new file mode 100644
-index 0000000..cd21720
+index 0000000..58c4166
 --- /dev/null
-+++ b/hfhub/link_windows.go
-@@ -0,0 +1,53 @@
++++ b/hfhub/link_copy_windows_test.go
+@@ -0,0 +1,261 @@
 +//go:build windows
 +
 +package hfhub
 +
 +import (
-+	"io"
++	"bytes"
++	"crypto/sha256"
++	"encoding/hex"
 +	"os"
 +	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/hehehai/actnowkit/models"
++	"golang.org/x/sys/windows"
++)
++
++// copyRepo is a hub with one repo whose snapshot exists: config.json is
++// linked, model.safetensors is not (or is stale), and the weights blob
++// holds content.
++type copyRepo struct {
++	hub, snap, blob string
++	content         []byte
++	files           []remoteFile
++}
++
++const copyRepoName = "qa/copy-model"
++
++var copyCommit = strings.Repeat("c", 40)
++
++func newCopyRepo(t *testing.T) *copyRepo {
++	t.Helper()
++	hub := t.TempDir()
++	repoDir := RepoDir(hub, copyRepoName)
++	blobs := filepath.Join(repoDir, "blobs")
++	snap := filepath.Join(repoDir, "snapshots", copyCommit)
++	for _, d := range []string{blobs, snap} {
++		if err := os.MkdirAll(d, 0o755); err != nil {
++			t.Fatal(err)
++		}
++	}
++	r := &copyRepo{hub: hub, snap: snap, content: bytes.Repeat([]byte("weights shared by the family "), 1000)}
++	addBlob := func(data []byte) string {
++		sum := sha256.Sum256(data)
++		name := hex.EncodeToString(sum[:])
++		if err := os.WriteFile(filepath.Join(blobs, name), data, 0o644); err != nil {
++			t.Fatal(err)
++		}
++		return name
++	}
++	cfg := addBlob([]byte(`{"model_type":"qa"}`))
++	weights := addBlob(r.content)
++	r.blob = filepath.Join(blobs, weights)
++	if err := os.Link(filepath.Join(blobs, cfg), filepath.Join(snap, "config.json")); err != nil {
++		t.Skipf("no hard links here: %v", err)
++	}
++	r.files = []remoteFile{
++		{File: File{Path: "config.json", Size: int64(len(`{"model_type":"qa"}`))}, blob: cfg},
++		{File: File{Path: "model.safetensors", Size: int64(len(r.content))}, blob: weights},
++	}
++	return r
++}
++
++func (r *copyRepo) path(name string) string { return filepath.Join(r.snap, name) }
++
++func (r *copyRepo) write(t *testing.T, name string, data []byte) {
++	t.Helper()
++	if err := os.WriteFile(r.path(name), data, 0o644); err != nil {
++		t.Fatal(err)
++	}
++}
++
++func (r *copyRepo) state() models.State {
++	c := models.Claim{Repo: copyRepoName, Revision: copyCommit, Sizes: map[string]int64{}}
++	for _, f := range r.files {
++		c.Files = append(c.Files, f.Path)
++		c.Sizes[f.Path] = f.Size
++	}
++	return models.Check(r.hub, c).State
++}
++
++// checkWhole fails unless the blob and the entry both hold the weights.
++func (r *copyRepo) checkWhole(t *testing.T) {
++	t.Helper()
++	if got, _ := os.ReadFile(r.blob); !bytes.Equal(got, r.content) {
++		t.Fatalf("the shared blob holds %d bytes, want its %d", len(got), len(r.content))
++	}
++	if got, _ := os.ReadFile(r.path("model.safetensors")); !bytes.Equal(got, r.content) {
++		t.Fatalf("the entry holds %d bytes, want the blob's %d", len(got), len(r.content))
++	}
++}
++
++// holdOpen opens path as a reader that does not share delete (os.Open,
++// Python's open, C's fopen), until the returned function closes it.
++func holdOpen(t *testing.T, path string) func() {
++	t.Helper()
++	p, err := windows.UTF16PtrFromString(path)
++	if err != nil {
++		t.Fatal(err)
++	}
++	h, err := windows.CreateFile(p, windows.GENERIC_READ, windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE, nil, windows.OPEN_EXISTING, windows.FILE_ATTRIBUTE_NORMAL, 0)
++	if err != nil {
++		t.Fatal(err)
++	}
++	closed := false
++	close := func() {
++		if !closed {
++			closed = true
++			windows.CloseHandle(h)
++		}
++	}
++	t.Cleanup(close)
++	return close
++}
++
++// TestRelinkRemovesAbandonedCopies: a copy whose process was killed leaves
++// its temporary file in the snapshot, part of the weights (killed while
++// copying) or all of them (killed before the rename), one per kill. The
++// model reads as not installed until it goes; linking the snapshot again
++// (a download) removes them all and leaves the blob as it was.
++func TestRelinkRemovesAbandonedCopies(t *testing.T) {
++	r := newCopyRepo(t)
++	r.write(t, ".model.safetensors.tmp-123", r.content[:len(r.content)/3])
++	r.write(t, ".model.safetensors.tmp-4294967295", r.content)
++	r.write(t, ".MODEL.SAFETENSORS.tmp-7", r.content[:10]) // an earlier revision's spelling
++	if st := r.state(); st == models.Installed {
++		t.Fatalf("with partial copies left the model reads %v", st)
++	}
++	if err := linkSnapshot(filepath.Dir(filepath.Dir(r.snap)), copyCommit, r.files); err != nil {
++		t.Fatal(err)
++	}
++	left, _ := filepath.Glob(filepath.Join(r.snap, ".*"))
++	if len(left) > 0 {
++		t.Fatalf("left %q", left)
++	}
++	r.checkWhole(t)
++	if st := r.state(); st != models.Installed {
++		t.Fatalf("after linking again the model reads %v, want installed", st)
++	}
++}
++
++// TestRelinkLeavesFilesThatAreNotItsCopies: only ".<entry>.tmp-<digits>",
++// as os.CreateTemp names linkBlobFile's copies, beside its entry, is
++// removed: never a file the snapshot lists, a directory, another name or
++// another tool's temporary file. A removed copy that was a hard link to
++// another blob leaves that blob whole.
++func TestRelinkLeavesFilesThatAreNotItsCopies(t *testing.T) {
++	r := newCopyRepo(t)
++	other := filepath.Join(filepath.Dir(r.blob), "other-blob")
++	if err := os.WriteFile(other, []byte("another model's weights"), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.Link(other, r.path(".model.safetensors.tmp-8")); err != nil {
++		t.Fatal(err)
++	}
++	// A repo file named like a copy: listed, so it stays (and is linked).
++	r.files = append(r.files, remoteFile{File: File{Path: ".config.json.tmp-1", Size: r.files[0].Size}, blob: r.files[0].blob})
++	r.write(t, ".config.json.tmp-1", []byte(`{"model_type":"qa"}`))
++	if err := removeAbandonedCopies(r.snap, r.files); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := os.Stat(r.path(".config.json.tmp-1")); err != nil {
++		t.Fatalf("a file the snapshot lists went: %v", err)
++	}
++	keep := []string{
++		"model.safetensors.123.tmp",          // another naming
++		"model.safetensors.tmp-5",            // no leading dot
++		".model.safetensors.tmp-",            // no digits
++		".model.safetensors.tmp-12a",         // not digits
++		".model.safetensors.tmp-12345678901", // more than a uint32
++		".model.safetensors.tmp-1.part",      // more after the digits
++		".notes.txt.tmp-3",                   // not beside an entry of the snapshot
++		".model.safetensors[1].tmp-4",        // a pattern character, another name
++		"model.safetensors.incomplete",       // huggingface_hub's spelling
++	}
++	for _, name := range keep {
++		r.write(t, name, []byte(name))
++	}
++	if err := os.Mkdir(r.path(".model.safetensors.tmp-9"), 0o755); err != nil {
++		t.Fatal(err)
++	}
++	if err := linkSnapshot(filepath.Dir(filepath.Dir(r.snap)), copyCommit, r.files); err != nil {
++		t.Fatal(err)
++	}
++	r.checkWhole(t)
++	for _, name := range keep {
++		if got, err := os.ReadFile(r.path(name)); err != nil || string(got) != name {
++			t.Errorf("%s: %q %v", name, got, err)
++		}
++	}
++	if fi, err := os.Stat(r.path(".model.safetensors.tmp-9")); err != nil || !fi.IsDir() {
++		t.Errorf("the directory went: %v", err)
++	}
++	if got, err := os.ReadFile(r.path(".config.json.tmp-1")); err != nil || !strings.Contains(string(got), "model_type") {
++		t.Errorf("the listed file: %q %v", got, err)
++	}
++	if _, err := os.Stat(r.path(".model.safetensors.tmp-8")); err == nil {
++		t.Error("the copy linked to another blob stayed")
++	}
++	if got, _ := os.ReadFile(other); string(got) != "another model's weights" {
++		t.Errorf("the other blob reads %q", got)
++	}
++}
++
++// TestRelinkReportsACopyItCannotRemove: an abandoned copy that another
++// process holds open cannot be removed; linking fails with that error
++// instead of succeeding with the model still not installed, and nothing
++// else changes.
++func TestRelinkReportsACopyItCannotRemove(t *testing.T) {
++	r := newCopyRepo(t)
++	stray := r.path(".model.safetensors.tmp-77")
++	r.write(t, ".model.safetensors.tmp-77", r.content[:100])
++	holdOpen(t, stray)
++	err := linkSnapshot(filepath.Dir(filepath.Dir(r.snap)), copyCommit, r.files)
++	if err == nil || !strings.Contains(err.Error(), ".model.safetensors.tmp-77") {
++		t.Fatalf("err = %v, want the copy's removal error", err)
++	}
++	if got, _ := os.ReadFile(r.blob); !bytes.Equal(got, r.content) {
++		t.Fatal("the blob changed")
++	}
++}
++
++// TestRelinkWaitsForAShortHold: a stale entry held open for a moment (an
++// antivirus scan) is replaced once it is let go: the rename is retried
++// (renameFile).
++func TestRelinkWaitsForAShortHold(t *testing.T) {
++	r := newCopyRepo(t)
++	r.write(t, "model.safetensors", []byte("stale bytes of an older copy"))
++	release := holdOpen(t, r.path("model.safetensors"))
++	time.AfterFunc(150*time.Millisecond, release)
++	if err := linkSnapshot(filepath.Dir(filepath.Dir(r.snap)), copyCommit, r.files); err != nil {
++		t.Fatal(err)
++	}
++	r.checkWhole(t)
++	if left, _ := filepath.Glob(r.path(".*.tmp-*")); len(left) > 0 {
++		t.Fatalf("left %q", left)
++	}
++}
++
++// TestRelinkKeepsAStaleEntryHeldOpen: while a reader keeps a stale entry
++// open the rename fails; linking reports it, removes its own copy and
++// leaves the entry and the blob as they were.
++func TestRelinkKeepsAStaleEntryHeldOpen(t *testing.T) {
++	r := newCopyRepo(t)
++	stale := []byte("stale bytes of an older copy")
++	r.write(t, "model.safetensors", stale)
++	holdOpen(t, r.path("model.safetensors"))
++	if err := linkSnapshot(filepath.Dir(filepath.Dir(r.snap)), copyCommit, r.files); err == nil {
++		t.Fatal("linking succeeded under an open reader")
++	}
++	if got, _ := os.ReadFile(r.path("model.safetensors")); !bytes.Equal(got, stale) {
++		t.Fatalf("the entry reads %q", got)
++	}
++	if got, _ := os.ReadFile(r.blob); !bytes.Equal(got, r.content) {
++		t.Fatal("the blob changed")
++	}
++	if left, _ := filepath.Glob(r.path(".*.tmp-*")); len(left) > 0 {
++		t.Fatalf("left %q", left)
++	}
++}
+diff --git a/hfhub/link_windows.go b/hfhub/link_windows.go
+new file mode 100644
+index 0000000..4f96e86
+--- /dev/null
++++ b/hfhub/link_windows.go
+@@ -0,0 +1,131 @@
++//go:build windows
++
++package hfhub
++
++import (
++	"errors"
++	"io"
++	"io/fs"
++	"os"
++	"path/filepath"
++	"strings"
++	"time"
 +)
 +
 +// linkBlobFile links the snapshot entry to its blob: a symlink when the
 +// system allows it, else a hard link, else a copy. An entry that already is
 +// the blob (a hard link left by an earlier download, which Readlink does not
 +// see) is kept: copying onto it would truncate the blob that every app's
-+// entries share, and Windows keeps it when a model server has it open, so
-+// removing it first can fail. The copy goes to a new temporary file renamed
-+// into place, so a failure leaves the entry, never an empty blob.
++// entries share, and Windows keeps it when another process has it open
++// without delete sharing, so removing it first can fail. The copy goes to a
++// new temporary file ".<name>.tmp-<digits>" (the family's naming, see
++// writeAtomic) renamed into place, so a failure leaves the entry, never an
++// empty blob; one left by a killed process is removed by the next link
++// (removeAbandonedCopies).
 +func linkBlobFile(target, link, blob string) error {
 +	if err := os.Symlink(target, link); err == nil {
 +		return nil
@@ -981,7 +1268,7 @@ index 0000000..cd21720
 +	if cur, err := os.Stat(link); err == nil && os.SameFile(cur, info) {
 +		return nil
 +	}
-+	out, err := os.CreateTemp(filepath.Dir(link), filepath.Base(link)+".*.tmp")
++	out, err := os.CreateTemp(filepath.Dir(link), "."+filepath.Base(link)+".tmp-*")
 +	if err != nil {
 +		return err
 +	}
@@ -991,12 +1278,83 @@ index 0000000..cd21720
 +		err = closeErr
 +	}
 +	if err == nil {
-+		err = os.Rename(tmp, link)
++		err = renameFile(tmp, link)
 +	}
 +	if err != nil {
 +		os.Remove(tmp)
 +	}
 +	return err
++}
++
++// removeAbandonedCopies removes, from an existing snapshot, the temporary
++// files linkBlobFile's copy leaves when its process is killed or crashes
++// mid-copy: a partial one makes models.Check count the model as not
++// installed. It removes only a regular file named ".<name>.tmp-<digits>"
++// beside an entry <name> of files (case aside, as on NTFS), and never a
++// file that files lists. The caller holds the repo lock exclusively, and
++// only linkBlobFile writes such names, under that lock, so none belongs to
++// a copy still under way. A file it cannot remove is an error: the snapshot
++// would read as not installed after a link that succeeded.
++func removeAbandonedCopies(snap string, files []remoteFile) error {
++	names := map[string][]string{} // directory → names of its entries
++	listed := map[string]bool{}    // lower-cased paths of the entries
++	for _, f := range files {
++		p := filepath.Join(snap, filepath.FromSlash(f.Path))
++		names[filepath.Dir(p)] = append(names[filepath.Dir(p)], filepath.Base(p))
++		listed[strings.ToLower(p)] = true
++	}
++	for dir, entries := range names {
++		des, err := os.ReadDir(dir)
++		if errors.Is(err, fs.ErrNotExist) {
++			continue
++		}
++		if err != nil {
++			return err
++		}
++		for _, de := range des {
++			p := filepath.Join(dir, de.Name())
++			if !de.Type().IsRegular() || listed[strings.ToLower(p)] || !isCopyOf(de.Name(), entries) {
++				continue
++			}
++			if err := removeFile(p); err != nil {
++				return err
++			}
++		}
++	}
++	return nil
++}
++
++// isCopyOf says whether name is ".<entry>.tmp-<digits>" for one of entries,
++// as os.CreateTemp names linkBlobFile's copies (the digits of a uint32).
++func isCopyOf(name string, entries []string) bool {
++	i := strings.LastIndex(name, ".tmp-")
++	if !strings.HasPrefix(name, ".") || i < 1 {
++		return false
++	}
++	digits := name[i+len(".tmp-"):]
++	if digits == "" || len(digits) > 10 || strings.Trim(digits, "0123456789") != "" {
++		return false
++	}
++	for _, e := range entries {
++		if strings.EqualFold(name[1:i], e) {
++			return true
++		}
++	}
++	return false
++}
++
++// removeFile retries while an antivirus scan holds the file, as renameFile.
++func removeFile(path string) error {
++	for attempt := 0; ; attempt++ {
++		err := os.Remove(path)
++		if err == nil || errors.Is(err, fs.ErrNotExist) {
++			return nil
++		}
++		if attempt == 99 {
++			return err
++		}
++		time.Sleep(5 * time.Millisecond)
++	}
 +}
 diff --git a/hfhub/local.go b/hfhub/local.go
 index eb06df8..05f516f 100644

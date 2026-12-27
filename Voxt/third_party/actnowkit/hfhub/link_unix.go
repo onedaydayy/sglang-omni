@@ -9,3 +9,6 @@ import "os"
 func linkBlobFile(target, link, _ string) error {
 	return os.Symlink(target, link)
 }
+
+// removeAbandonedCopies has nothing to do: linkBlobFile makes no copies here.
+func removeAbandonedCopies(string, []remoteFile) error { return nil }

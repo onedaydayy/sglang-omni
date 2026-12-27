@@ -101,6 +101,8 @@ func linkSnapshot(repoDir, commit string, files []remoteFile) error {
 	if !exists {
 		dir = final + ".incomplete"
 		os.RemoveAll(dir)
+	} else if err := removeAbandonedCopies(dir, files); err != nil {
+		return err
 	}
 	for _, f := range files {
 		link := filepath.Join(dir, filepath.FromSlash(f.Path))

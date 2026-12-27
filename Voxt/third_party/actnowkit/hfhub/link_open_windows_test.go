@@ -13,9 +13,10 @@ import (
 
 // TestRelinkKeepsAnOpenSharedBlob: on Windows a snapshot entry is usually a
 // hard link to its blob (no symlink privilege). Linking an existing snapshot
-// again while another process has the entry open (a model server loading it)
-// must leave the blob whole: the entry cannot be removed then, and copying
-// onto it would truncate the blob that every app's entries share.
+// again while another process has the entry open without delete sharing
+// (os.Open, Python's open, C's fopen) must leave the blob whole: the entry
+// cannot be removed then, and copying onto it would truncate the blob that
+// every app's entries share.
 func TestRelinkKeepsAnOpenSharedBlob(t *testing.T) {
 	repo := t.TempDir()
 	commit := "abc"
