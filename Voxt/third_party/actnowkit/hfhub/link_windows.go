@@ -3,6 +3,7 @@
 package hfhub
 
 import (
+	"bytes"
 	"errors"
 	"io"
 	"io/fs"
@@ -19,9 +20,12 @@ import (
 // entries share, and Windows keeps it when another process has it open
 // without delete sharing, so removing it first can fail. The copy goes to a
 // new temporary file ".<name>.tmp-<digits>" (the family's naming, see
-// writeAtomic) renamed into place, so a failure leaves the entry, never an
-// empty blob; one left by a killed process is removed by the next link
-// (removeAbandonedCopies).
+// writeAtomic) renamed into place, so a failure never leaves a partial
+// entry or an empty blob; one left by a killed process is removed by the
+// next link (removeAbandonedCopies). An entry that a reader holds open but
+// that already holds the blob's bytes (a plain copy: huggingface_hub
+// without symlinks, a volume without hard links) is kept too: it could not
+// be replaced while held.
 func linkBlobFile(target, link, blob string) error {
 	if err := os.Symlink(target, link); err == nil {
 		return nil
@@ -38,7 +42,7 @@ func linkBlobFile(target, link, blob string) error {
 	if err != nil {
 		return err
 	}
-	if cur, err := os.Stat(link); err == nil && os.SameFile(cur, info) {
+	if cur, err := os.Stat(link); err == nil && (os.SameFile(cur, info) || cur.Mode().IsRegular() && cur.Size() == info.Size() && sameBytes(link, in)) {
 		return nil
 	}
 	out, err := os.CreateTemp(filepath.Dir(link), "."+filepath.Base(link)+".tmp-*")
@@ -54,9 +58,33 @@ func linkBlobFile(target, link, blob string) error {
 		err = renameFile(tmp, link)
 	}
 	if err != nil {
-		os.Remove(tmp)
+		removeFile(tmp)
 	}
 	return err
+}
+
+// sameBytes says whether the file at path holds what blob holds (blob's
+// read position is left as it was).
+func sameBytes(path string, blob *os.File) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	a, b := make([]byte, 1<<20), make([]byte, 1<<20)
+	for off := int64(0); ; off += int64(len(a)) {
+		n, errA := f.ReadAt(a, off)
+		m, errB := blob.ReadAt(b, off)
+		if n != m || !bytes.Equal(a[:n], b[:m]) {
+			return false
+		}
+		if errA == io.EOF && errB == io.EOF {
+			return true
+		}
+		if errA != nil || errB != nil {
+			return false
+		}
+	}
 }
 
 // removeAbandonedCopies removes, from an existing snapshot, the temporary
@@ -65,8 +93,9 @@ func linkBlobFile(target, link, blob string) error {
 // installed. It removes only a regular file named ".<name>.tmp-<digits>"
 // beside an entry <name> of files (case aside, as on NTFS), and never a
 // file that files lists. The caller holds the repo lock exclusively, and
-// only linkBlobFile writes such names, under that lock, so none belongs to
-// a copy still under way. A file it cannot remove is an error: the snapshot
+// inside a snapshot only linkBlobFile writes such names, under that lock
+// (writeAtomic's go to refs and blobs), so none belongs to a copy still
+// under way. A file it cannot remove is an error: the snapshot
 // would read as not installed after a link that succeeded.
 func removeAbandonedCopies(snap string, files []remoteFile) error {
 	names := map[string][]string{} // directory → names of its entries

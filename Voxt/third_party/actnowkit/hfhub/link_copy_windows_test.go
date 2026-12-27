@@ -259,3 +259,36 @@ func TestRelinkKeepsAStaleEntryHeldOpen(t *testing.T) {
 		t.Fatalf("left %q", left)
 	}
 }
+
+// TestRelinkKeepsAHeldCopyOfTheBlob: an entry that is a plain copy of the
+// blob (huggingface_hub without symlinks, a volume without hard links) and
+// that a reader holds open stays as it is: it holds the right bytes, and it
+// could not be replaced while held.
+func TestRelinkKeepsAHeldCopyOfTheBlob(t *testing.T) {
+	r := newCopyRepo(t)
+	r.write(t, "model.safetensors", r.content)
+	holdOpen(t, r.path("model.safetensors"))
+	if err := linkSnapshot(filepath.Dir(filepath.Dir(r.snap)), copyCommit, r.files); err != nil {
+		t.Fatal(err)
+	}
+	r.checkWhole(t)
+	if left, _ := filepath.Glob(r.path(".*.tmp-*")); len(left) > 0 {
+		t.Fatalf("left %q", left)
+	}
+}
+
+// TestCopyNamesAreTheTemporaryFiles: the names os.CreateTemp gives the
+// copies are the ones removeAbandonedCopies takes for them.
+func TestCopyNamesAreTheTemporaryFiles(t *testing.T) {
+	dir := t.TempDir()
+	for range 50 {
+		f, err := os.CreateTemp(dir, ".model.safetensors.tmp-*")
+		if err != nil {
+			t.Fatal(err)
+		}
+		f.Close()
+		if name := filepath.Base(f.Name()); !isCopyOf(name, []string{"model.safetensors"}) {
+			t.Fatalf("%s is not taken for a copy", name)
+		}
+	}
+}
